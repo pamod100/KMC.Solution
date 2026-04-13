@@ -1,0 +1,343 @@
+@{
+    ViewData["Title"] = "Login";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .login-page {
+        min-height: 88vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #F6FAFD;
+        padding: 2rem;
+    }
+
+    .login-card {
+        display: flex;
+        width: 100%;
+        max-width: 900px;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(10,25,49,0.18);
+    }
+
+    .login-left {
+        flex: 1;
+        background: url('/images/kandy-hero.jpg') center center / cover no-repeat;
+        position: relative;
+        min-height: 500px;
+        display: flex;
+        align-items: flex-end;
+        padding: 2.5rem;
+    }
+
+        .login-left::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(160deg, rgba(10,25,49,0.5) 0%, rgba(26,61,99,0.85) 100%);
+        }
+
+    .login-left-content {
+        position: relative;
+        z-index: 1;
+        color: #fff;
+    }
+
+        .login-left-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: .5rem;
+        }
+
+        .login-left-content p {
+            opacity: .85;
+            font-size: .95rem;
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+    .login-right {
+        flex: 1;
+        background: #fff;
+        padding: 3rem 2.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .login-logo {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #0A1931;
+        margin-bottom: 2rem;
+    }
+
+        .login-logo span {
+            color: #4A7FA7;
+        }
+
+    .login-right h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.8rem;
+        color: #0A1931;
+        margin-bottom: .3rem;
+    }
+
+    .login-subtitle {
+        color: #9ca3af;
+        font-size: .9rem;
+        margin-bottom: 2rem;
+    }
+
+    .field-group {
+        margin-bottom: 1.2rem;
+    }
+
+        .field-group label {
+            font-size: .82rem;
+            font-weight: 600;
+            color: #1A3D63;
+            margin-bottom: .4rem;
+            display: block;
+        }
+
+    .input-wrap {
+        position: relative;
+    }
+
+        .input-wrap i.left-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-size: 1rem;
+            pointer-events: none;
+        }
+
+        .input-wrap i.right-icon {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .input-wrap input {
+            width: 100%;
+            padding: .75rem 2.8rem .75rem 2.8rem;
+            border: 1.5px solid #e5eef5;
+            border-radius: 10px;
+            font-size: .95rem;
+            background: #F6FAFD;
+            color: #0A1931;
+            transition: border-color .2s, box-shadow .2s;
+            outline: none;
+        }
+
+            .input-wrap input:focus {
+                border-color: #1A3D63;
+                box-shadow: 0 0 0 3px rgba(26,61,99,0.1);
+                background: #fff;
+            }
+
+    .btn-signin {
+        width: 100%;
+        padding: .85rem;
+        background: linear-gradient(135deg, #0A1931, #1A3D63);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: opacity .2s, transform .2s;
+        margin-top: .5rem;
+    }
+
+        .btn-signin:hover {
+            opacity: .92;
+            transform: translateY(-1px);
+        }
+
+    .divider {
+        text-align: center;
+        color: #9ca3af;
+        font-size: .82rem;
+        margin: 1.2rem 0;
+        position: relative;
+    }
+
+        .divider::before, .divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 42%;
+            height: 1px;
+            background: #e5eef5;
+        }
+
+        .divider::before {
+            left: 0;
+        }
+
+        .divider::after {
+            right: 0;
+        }
+
+    .register-link {
+        text-align: center;
+        font-size: .88rem;
+        color: #6b7280;
+    }
+
+        .register-link a {
+            color: #1A3D63;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+            .register-link a:hover {
+                text-decoration: underline;
+            }
+
+    .demo-box {
+        background: #F6FAFD;
+        border: 1px dashed #B3CFE5;
+        border-radius: 10px;
+        padding: .8rem 1rem;
+        margin-top: 1rem;
+        font-size: .82rem;
+        color: #1A3D63;
+        text-align: center;
+    }
+
+    @@media (max-width: 768px) {
+        .login-left {
+            display: none;
+        }
+
+        .login-right {
+            padding: 2rem 1.5rem;
+        }
+    }
+</style>
+
+<div class="login-page">
+    <div class="login-card">
+        <div class="login-left">
+            <div class="login-left-content">
+                <h2>Welcome to KMC Events</h2>
+                <p>Your central hub for discovering and managing city events in Kandy, Sri Lanka.</p>
+            </div>
+        </div>
+        <div class="login-right">
+            <div class="login-logo">
+                <i class="bi bi-buildings me-2"></i>KMC <span>Events</span>
+            </div>
+            <h3>Sign In</h3>
+            <p class="login-subtitle">Enter your credentials to access your account</p>
+
+            <div id="errorBox" class="alert alert-danger py-2 small" style="display:none;border-radius:10px;"></div>
+            <div id="successBox" style="display:none;border-radius:10px;background:#dbeafe;border:1px solid #93c5fd;color:#1e3a5f;font-weight:600;text-align:center;padding:.8rem 1rem;margin-bottom:1rem;font-size:.9rem;">
+                <i class="bi bi-check-circle me-2"></i>Login successful! Redirecting...
+            </div>
+
+            <div class="field-group">
+                <label>Email Address</label>
+                <div class="input-wrap">
+                    <i class="bi bi-envelope left-icon"></i>
+                    <input type="email" id="email" placeholder="your@email.com" autocomplete="off" />
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label>Password</label>
+                <div class="input-wrap">
+                    <i class="bi bi-lock left-icon"></i>
+                    <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" />
+                    <i class="bi bi-eye-slash right-icon" id="togglePassword" onclick="togglePass('password','togglePassword')"></i>
+                </div>
+            </div>
+
+            <button class="btn-signin" onclick="submitLogin()">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+            </button>
+
+            <div class="divider">or</div>
+
+            <div class="register-link">
+                Don't have an account? <a href="/Account/Register">Create Account</a>
+            </div>
+
+            <div class="demo-box">
+                <i class="bi bi-info-circle me-1"></i>
+                <strong>Demo Organizer:</strong> organizer@kmc.lk / password123<br>
+                <i class="bi bi-info-circle me-1"></i>
+                <strong>Demo Public User:</strong> kasun@gmail.com / password123
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function togglePass(inputId, iconId) {
+        const input = document.getElementById(inputId);
+        const icon = document.getElementById(iconId);
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.classList.remove('bi-eye-slash');
+            icon.classList.add('bi-eye');
+        } else {
+            input.type = 'password';
+            icon.classList.remove('bi-eye');
+            icon.classList.add('bi-eye-slash');
+        }
+    }
+
+    async function submitLogin() {
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value.trim();
+        const errorBox = document.getElementById('errorBox');
+        errorBox.style.display = 'none';
+
+        if (!email || !password) {
+            errorBox.innerText = 'Please enter your email and password.';
+            errorBox.style.display = 'block';
+            return;
+        }
+
+        const btn = document.querySelector('.btn-signin');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Signing in...';
+
+        try {
+            const response = await fetch('/Account/LoginAjax', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            });
+            const data = await response.json();
+           if (data.success) {
+    document.getElementById('successBox').style.display = 'block';
+    document.getElementById('errorBox').style.display = 'none';
+    setTimeout(() => window.location.href = data.redirectUrl, 2000);
+            } else {
+                errorBox.innerText = data.message || 'Invalid email or password.';
+                errorBox.style.display = 'block';
+                btn.disabled = false;
+                btn.innerHTML = '<i class="bi bi-box-arrow-in-right me-2"></i>Sign In';
+            }
+        } catch (e) {
+            errorBox.innerText = 'Connection error. Please try again.';
+            errorBox.style.display = 'block';
+            btn.disabled = false;
+            btn.innerHTML = '<i class="bi bi-box-arrow-in-right me-2"></i>Sign In';
+        }
+    }
+</script>

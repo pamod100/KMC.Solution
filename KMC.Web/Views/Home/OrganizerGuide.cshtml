@@ -1,0 +1,185 @@
+﻿@{
+    ViewData["Title"] = "Organizer Guide";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .page-header {
+        background: linear-gradient(135deg, #0A1931, #1A3D63);
+        color: #fff;
+        padding: 3rem 0 2rem;
+    }
+
+        .page-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: .3rem;
+        }
+
+    .page-body {
+        background: #F6FAFD;
+        padding: 3rem 0;
+        min-height: 60vh;
+    }
+
+    .guide-card {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(10,25,49,0.07);
+        padding: 2rem;
+        margin-bottom: 1.5rem;
+    }
+
+        .guide-card h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: #0A1931;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            padding-bottom: .7rem;
+            border-bottom: 2px solid #e5eef5;
+        }
+
+        .guide-card p {
+            color: #6b7280;
+            font-size: .92rem;
+            line-height: 1.8;
+        }
+
+    .step-box {
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+        margin-bottom: 1rem;
+    }
+
+    .step-num {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #0A1931, #1A3D63);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: .9rem;
+        flex-shrink: 0;
+    }
+
+    .step-content p {
+        margin: 0;
+        color: #374151;
+        font-size: .92rem;
+        line-height: 1.7;
+    }
+
+    .step-content strong {
+        color: #0A1931;
+    }
+
+    .tip-box {
+        background: #e8f0f8;
+        border-left: 4px solid #1A3D63;
+        border-radius: 8px;
+        padding: 1rem 1.2rem;
+        margin-top: 1rem;
+        font-size: .88rem;
+        color: #1A3D63;
+    }
+</style>
+
+<div class="page-header">
+    <div class="container">
+        <h2><i class="bi bi-calendar-check me-2"></i>Organizer Guide</h2>
+        <p style="opacity:.75; font-size:.95rem; margin:0;">Everything you need to know about creating and managing events on KMC Events</p>
+    </div>
+</div>
+
+<div class="page-body">
+    <div class="container">
+        <div style="max-width:800px; margin:0 auto;">
+
+            <div class="guide-card">
+                <h5><i class="bi bi-person-plus me-2" style="color:#4A7FA7;"></i>Step 1 — Create an Organizer Account</h5>
+                <div class="step-box">
+                    <div class="step-num">1</div>
+                    <div class="step-content"><p>Go to the <strong>Register</strong> page by clicking Register in the navigation bar.</p></div>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">2</div>
+                    <div class="step-content"><p>Fill in your <strong>Full Name</strong>, <strong>Email Address</strong> and <strong>Password</strong> (minimum 6 characters).</p></div>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">3</div>
+                    <div class="step-content"><p>Select <strong>Event Organizer</strong> as your role and click <strong>Create Account</strong>.</p></div>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">4</div>
+                    <div class="step-content"><p>You will be automatically redirected to your <strong>Organizer Dashboard</strong>.</p></div>
+                </div>
+            </div>
+
+            <div class="guide-card">
+                <h5><i class="bi bi-calendar-plus me-2" style="color:#4A7FA7;"></i>Step 2 — Create a New Event</h5>
+                <div class="step-box">
+                    <div class="step-num">1</div>
+                    <div class="step-content"><p>From your Dashboard, click the <strong>New Event</strong> button in the top right corner.</p></div>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">2</div>
+                    <div class="step-content"><p>Enter the <strong>Event Title</strong> — make it clear and descriptive so the public can easily find it.</p></div>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">3</div>
+                    <div class="step-content"><p>Write a detailed <strong>Description</strong> explaining what the event is about, what attendees can expect.</p></div>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">4</div>
+                    <div class="step-content"><p>Set the <strong>Event Date and Time</strong> using the date picker.</p></div>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">5</div>
+                    <div class="step-content"><p>Select the appropriate <strong>Category</strong> such as Music, Sports, Culture or Community.</p></div>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">6</div>
+                    <div class="step-content"><p>Enter the <strong>Location</strong> of the event — be as specific as possible.</p></div>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">7</div>
+                    <div class="step-content"><p>Set the <strong>Maximum Participants</strong> limit for the event.</p></div>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">8</div>
+                    <div class="step-content"><p>Click <strong>Create Event</strong> — your event will be published immediately and visible to the public.</p></div>
+                </div>
+                <div class="tip-box"><i class="bi bi-lightbulb me-2"></i><strong>Tip:</strong> Only you as the creator can edit or delete your own events. Other organizers cannot modify your events.</div>
+            </div>
+
+            <div class="guide-card">
+                <h5><i class="bi bi-pencil me-2" style="color:#4A7FA7;"></i>Step 3 — Edit or Delete Events</h5>
+                <p>From your Dashboard, each event has action buttons on the right side:</p>
+                <div class="step-box">
+                    <div class="step-num"><i class="bi bi-people" style="font-size:.8rem;"></i></div>
+                    <div class="step-content"><p><strong>View Registrations</strong> — See the full list of participants who registered for that event.</p></div>
+                </div>
+                <div class="step-box">
+                    <div class="step-num"><i class="bi bi-pencil" style="font-size:.8rem;"></i></div>
+                    <div class="step-content"><p><strong>Edit Event</strong> — Update any event details such as date, location, description or capacity.</p></div>
+                </div>
+                <div class="step-box">
+                    <div class="step-num"><i class="bi bi-trash" style="font-size:.8rem;"></i></div>
+                    <div class="step-content"><p><strong>Delete Event</strong> — Permanently remove the event. A confirmation prompt will appear before deletion.</p></div>
+                </div>
+            </div>
+
+            <div class="guide-card">
+                <h5><i class="bi bi-people me-2" style="color:#4A7FA7;"></i>Step 4 — Manage Registrations</h5>
+                <p>Click the <strong>View Registrations</strong> button next to any event to see the full list of participants including their names, email addresses, registration date and status.</p>
+                <div class="tip-box"><i class="bi bi-info-circle me-2"></i>Registrations are automatically set to <strong>Confirmed</strong> when spots are available, or <strong>Waiting List</strong> when the event is fully booked.</div>
+            </div>
+
+        </div>
+    </div>
+</div>

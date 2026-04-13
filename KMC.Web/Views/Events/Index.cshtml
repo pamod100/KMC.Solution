@@ -1,0 +1,279 @@
+@* Events/Index.cshtml *@
+@model List<KMC.Web.Models.EventViewModel>
+@{
+    ViewData["Title"] = "All Events";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@section Styles {
+    <style>
+        .page-header {
+            background: linear-gradient(135deg, #0A1931, #1A3D63);
+            color: #fff;
+            padding: 3rem 0;
+        }
+
+            .page-header h2 {
+                font-family: 'Playfair Display', serif;
+                font-size: 2rem;
+                font-weight: 700;
+                margin-bottom: .3rem;
+            }
+
+        .filter-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 4px 20px rgba(10,25,49,0.07);
+            border: none;
+            margin-bottom: 2rem;
+        }
+
+            .filter-card label {
+                font-size: .8rem;
+                font-weight: 600;
+                color: #1A3D63;
+                margin-bottom: .3rem;
+            }
+
+            .filter-card .form-control,
+            .filter-card .form-select {
+                border: 1.5px solid #e5eef5;
+                border-radius: 8px;
+                font-size: .9rem;
+                background: #F6FAFD;
+                color: #0A1931;
+            }
+
+                .filter-card .form-control:focus,
+                .filter-card .form-select:focus {
+                    border-color: #1A3D63;
+                    box-shadow: 0 0 0 3px rgba(26,61,99,0.08);
+                }
+
+        .btn-filter {
+            background: linear-gradient(135deg, #0A1931, #1A3D63);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: .6rem 1.5rem;
+            font-weight: 600;
+            width: 100%;
+            transition: opacity .2s;
+        }
+
+            .btn-filter:hover {
+                opacity: .9;
+                color: #fff;
+            }
+
+        .event-row {
+            background: #fff;
+            border-radius: 16px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 12px rgba(10,25,49,0.06);
+            border: 1.5px solid transparent;
+            transition: all .2s;
+        }
+
+            .event-row:hover {
+                border-color: #B3CFE5;
+                box-shadow: 0 8px 30px rgba(10,25,49,0.12);
+                transform: translateY(-2px);
+            }
+
+        .event-date-box {
+            text-align: center;
+            border-right: 2px solid #e5eef5;
+            padding-right: 1.5rem;
+        }
+
+            .event-date-box .day {
+                font-family: 'Playfair Display', serif;
+                font-size: 2.2rem;
+                font-weight: 700;
+                color: #1A3D63;
+                line-height: 1;
+            }
+
+            .event-date-box .month {
+                color: #4A7FA7;
+                font-weight: 600;
+                text-transform: uppercase;
+                font-size: .78rem;
+                letter-spacing: .5px;
+            }
+
+        .category-pill {
+            display: inline-block;
+            background: #e8f0f8;
+            color: #1A3D63;
+            border-radius: 20px;
+            padding: .2em .9em;
+            font-size: .75rem;
+            font-weight: 600;
+            border: 1px solid #B3CFE5;
+            margin-bottom: .4rem;
+        }
+
+        .event-title {
+            font-weight: 700;
+            color: #0A1931;
+            font-size: 1.05rem;
+            margin-bottom: .3rem;
+        }
+
+        .event-location {
+            color: #6b7280;
+            font-size: .85rem;
+            margin-bottom: .3rem;
+        }
+
+        .event-desc {
+            color: #9ca3af;
+            font-size: .83rem;
+            margin-bottom: 0;
+            line-height: 1.5;
+        }
+
+        .spots-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .3rem;
+            background: #F6FAFD;
+            color: #1A3D63;
+            border-radius: 20px;
+            padding: .3em .9em;
+            font-size: .8rem;
+            font-weight: 600;
+            border: 1px solid #e5eef5;
+            margin-bottom: .8rem;
+        }
+
+        .btn-details {
+            background: #1A3D63;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: .5rem 1.4rem;
+            font-size: .88rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background .2s;
+            display: inline-block;
+        }
+
+            .btn-details:hover {
+                background: #0A1931;
+                color: #fff;
+            }
+
+        .empty-state {
+            text-align: center;
+            padding: 5rem 2rem;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(10,25,49,0.06);
+        }
+
+            .empty-state i {
+                font-size: 3.5rem;
+                color: #B3CFE5;
+            }
+
+            .empty-state p {
+                color: #9ca3af;
+                margin-top: 1rem;
+            }
+    </style>
+}
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+    <div class="container">
+        <h2>All City Events</h2>
+        <p class="mb-0" style="opacity:.75; font-size:.95rem;">
+            <i class="bi bi-calendar-check me-1"></i>@Model.Count events found in Kandy
+        </p>
+    </div>
+</div>
+
+<div class="container py-4" style="background:#F6FAFD; min-height:60vh;">
+    <div style="padding-top:1.5rem;">
+
+        <!-- FILTER -->
+        <div class="filter-card">
+            <form method="get" class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <label>Search</label>
+                    <input name="keyword" type="text" class="form-control" value="@ViewBag.Keyword" placeholder="Title or description...">
+                </div>
+                <div class="col-md-2">
+                    <label>Category</label>
+                    <select name="category" class="form-select">
+                        <option value="">All Categories</option>
+                        <option value="1" selected="@(ViewBag.Category == "1")">Community</option>
+                        <option value="2" selected="@(ViewBag.Category == "2")">Music</option>
+                        <option value="3" selected="@(ViewBag.Category == "3")">Sports</option>
+                        <option value="4" selected="@(ViewBag.Category == "4")">Education</option>
+                        <option value="5" selected="@(ViewBag.Category == "5")">Culture</option>
+                        <option value="6" selected="@(ViewBag.Category == "6")">Food</option>
+                        <option value="7" selected="@(ViewBag.Category == "7")">Business</option>
+                        <option value="8" selected="@(ViewBag.Category == "8")">Other</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label>From Date</label>
+                    <input name="fromDate" type="date" class="form-control" value="@ViewBag.FromDate">
+                </div>
+                <div class="col-md-2">
+                    <label>To Date</label>
+                    <input name="toDate" type="date" class="form-control" value="@ViewBag.ToDate">
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn-filter">
+                        <i class="bi bi-search me-1"></i>Filter
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- EVENT LIST -->
+        @foreach (var evt in Model)
+        {
+            <div class="event-row">
+                <div class="row align-items-center">
+                    <div class="col-md-2">
+                        <div class="event-date-box">
+                            <div class="day">@evt.EventDate.ToString("dd")</div>
+                            <div class="month">@evt.EventDate.ToString("MMM yyyy")</div>
+                        </div>
+                    </div>
+                    <div class="col-md-7 ps-4">
+                        <span class="category-pill">@evt.CategoryName</span>
+                        <p class="event-title">@evt.Title</p>
+                        <p class="event-location"><i class="bi bi-geo-alt me-1"></i>@evt.Location</p>
+                        <p class="event-desc">@(evt.Description.Length > 120 ? evt.Description[..120] + "..." : evt.Description)</p>
+                    </div>
+                    <div class="col-md-3 text-end">
+                        <div class="spots-badge">
+                            <i class="bi bi-people"></i>@evt.SpotsAvailable spots left
+                        </div>
+                        <br />
+                        <a href="/Events/Details/@evt.Id" class="btn-details">Details →</a>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <!-- EMPTY STATE -->
+        @if (!Model.Any())
+        {
+            <div class="empty-state">
+                <i class="bi bi-calendar-x"></i>
+                <p>No events found matching your criteria.</p>
+                <a href="/Events" class="btn-details">Clear Filters</a>
+            </div>
+        }
+    </div>
+</div>

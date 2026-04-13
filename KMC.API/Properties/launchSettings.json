@@ -1,0 +1,13 @@
+{
+    "profiles": {
+        "KMC.API": {
+            "commandName": "Project",
+            "launchBrowser": true,
+            "launchUrl": "swagger",
+            "environmentVariables": {
+                "ASPNETCORE_ENVIRONMENT": "Development"
+            },
+            "applicationUrl": "https://localhost:7100;http://localhost:7101"
+        }
+    }
+}

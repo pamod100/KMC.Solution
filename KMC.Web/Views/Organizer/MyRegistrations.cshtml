@@ -1,0 +1,304 @@
+﻿@model List<KMC.Web.Models.RegistrationViewModel>
+@{
+    ViewData["Title"] = "My Tickets";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .tickets-header {
+        background: linear-gradient(135deg, #0A1931, #1A3D63);
+        color: #fff;
+        padding: 3rem 0 2rem;
+    }
+
+        .tickets-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: .3rem;
+        }
+
+    .tickets-body {
+        background: #F6FAFD;
+        padding: 2.5rem 0;
+        min-height: 60vh;
+    }
+
+    .ticket-card {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(10,25,49,0.07);
+        overflow: hidden;
+        transition: transform .2s, box-shadow .2s;
+        border: 1.5px solid transparent;
+    }
+
+        .ticket-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(10,25,49,0.12);
+            border-color: #B3CFE5;
+        }
+
+    .ticket-top {
+        background: linear-gradient(135deg, #0A1931, #1A3D63);
+        padding: 1.4rem 1.6rem;
+        color: #fff;
+        position: relative;
+    }
+
+        .ticket-top::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            right: 0;
+            height: 24px;
+            background: #fff;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .ticket-top .event-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: .3rem;
+        }
+
+        .ticket-top .event-date {
+            font-size: .82rem;
+            opacity: .8;
+        }
+
+    .ticket-icon {
+        position: absolute;
+        top: 1rem;
+        right: 1.2rem;
+        font-size: 2rem;
+        opacity: .15;
+    }
+
+    .ticket-bottom {
+        padding: 1.8rem 1.6rem 1.4rem;
+    }
+
+    .ticket-detail {
+        display: flex;
+        align-items: center;
+        gap: .6rem;
+        font-size: .85rem;
+        color: #6b7280;
+        margin-bottom: .5rem;
+    }
+
+        .ticket-detail i {
+            color: #4A7FA7;
+            width: 16px;
+        }
+
+    .ticket-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: .8rem;
+        border-top: 1px dashed #e5eef5;
+        margin-top: .8rem;
+    }
+
+    .ticket-id {
+        font-size: .75rem;
+        color: #B3CFE5;
+    }
+
+    .status-confirmed {
+        background: #dbeafe;
+        color: #1e3a5f;
+        border-radius: 20px;
+        padding: .25em .9em;
+        font-size: .78rem;
+        font-weight: 600;
+    }
+
+    .status-waitinglist {
+        background: #fef3c7;
+        color: #92400e;
+        border-radius: 20px;
+        padding: .25em .9em;
+        font-size: .78rem;
+        font-weight: 600;
+    }
+
+    .status-cancelled {
+        background: #fee2e2;
+        color: #991b1b;
+        border-radius: 20px;
+        padding: .25em .9em;
+        font-size: .78rem;
+        font-weight: 600;
+    }
+
+    .btn-cancel-reg {
+        background: #fee2e2;
+        color: #dc2626;
+        border: none;
+        border-radius: 8px;
+        padding: .25rem .8rem;
+        font-size: .78rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all .2s;
+    }
+
+        .btn-cancel-reg:hover {
+            background: #dc2626;
+            color: #fff;
+        }
+
+    .empty-state {
+        text-align: center;
+        padding: 5rem 2rem;
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(10,25,49,0.07);
+    }
+
+        .empty-state i {
+            font-size: 3.5rem;
+            color: #B3CFE5;
+        }
+
+        .empty-state p {
+            color: #9ca3af;
+            margin-top: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+    .btn-browse {
+        background: linear-gradient(135deg, #0A1931, #1A3D63);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: .75rem 2rem;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+        transition: opacity .2s;
+    }
+
+        .btn-browse:hover {
+            opacity: .9;
+            color: #fff;
+        }
+</style>
+
+<!-- HEADER -->
+<div class="tickets-header">
+    <div class="container">
+        <h2><i class="bi bi-ticket-perforated me-2"></i>My Tickets</h2>
+        <p style="opacity:.75; font-size:.95rem; margin:0;">Your registered events in Kandy</p>
+    </div>
+</div>
+
+<!-- BODY -->
+<div class="tickets-body">
+    <div class="container">
+        @if (Model == null || !Model.Any())
+        {
+            <div class="empty-state">
+                <i class="bi bi-ticket-perforated"></i>
+                <p>You have not registered for any events yet.</p>
+                <a href="/Events" class="btn-browse">
+                    <i class="bi bi-search me-2"></i>Browse Events
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="row g-4">
+                @foreach (var reg in Model)
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <div class="ticket-card" id="ticket-@reg.Id">
+                            <div class="ticket-top">
+                                <i class="bi bi-ticket-perforated ticket-icon"></i>
+                                <p class="event-name">@reg.EventTitle</p>
+                                <p class="event-date mb-0">
+                                    <i class="bi bi-calendar3 me-1"></i>
+                                    @reg.EventDate.ToString("dddd, dd MMMM yyyy")
+                                </p>
+                            </div>
+                            <div class="ticket-bottom">
+                                <div class="ticket-detail">
+                                    <i class="bi bi-clock"></i>
+                                    <span>@reg.EventDate.ToString("hh:mm tt")</span>
+                                </div>
+                                <div class="ticket-detail">
+                                    <i class="bi bi-calendar-check"></i>
+                                    <span>Registered: @reg.RegisteredAt.ToString("dd MMM yyyy")</span>
+                                </div>
+                                <div class="ticket-footer">
+                                    <span class="ticket-id">
+                                        <i class="bi bi-hash me-1"></i>Ticket #@reg.Id
+                                    </span>
+                                    <div class="d-flex align-items-center gap-2">
+                                        @if (reg.Status == "Confirmed")
+                                        {
+                                            <span class="status-confirmed">
+                                                <i class="bi bi-check-circle me-1"></i>Confirmed
+                                            </span>
+                                            <button class="btn-cancel-reg" onclick="cancelRegistration(@reg.Id, this)">
+                                                <i class="bi bi-x-circle me-1"></i>Cancel
+                                            </button>
+                                        }
+                                        else if (reg.Status == "WaitingList")
+                                        {
+                                            <span class="status-waitinglist">
+                                                <i class="bi bi-clock me-1"></i>Waiting List
+                                            </span>
+                                            <button class="btn-cancel-reg" onclick="cancelRegistration(@reg.Id, this)">
+                                                <i class="bi bi-x-circle me-1"></i>Cancel
+                                            </button>
+                                        }
+                                        else
+                                        {
+                                            <span class="status-cancelled">
+                                                <i class="bi bi-x-circle me-1"></i>Cancelled
+                                            </span>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    async function cancelRegistration(regId, btn) {
+        if (!confirm('Are you sure you want to cancel this registration?')) return;
+
+        btn.disabled = true;
+        btn.innerHTML = '<i class="bi bi-hourglass-split me-1"></i>Cancelling...';
+
+        try {
+            const response = await fetch('/Events/CancelRegistration?id=' + regId, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' }
+            });
+
+            const data = await response.json();
+            if (data.success) {
+                window.location.reload();
+            } else {
+                alert(data.message || 'Failed to cancel.');
+                btn.disabled = false;
+                btn.innerHTML = '<i class="bi bi-x-circle me-1"></i>Cancel';
+            }
+        } catch (e) {
+            alert('Connection error.');
+            btn.disabled = false;
+            btn.innerHTML = '<i class="bi bi-x-circle me-1"></i>Cancel';
+        }
+    }
+</script>

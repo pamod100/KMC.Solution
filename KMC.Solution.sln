@@ -1,0 +1,36 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36915.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KMC.API", "KMC.API\KMC.API.csproj", "{76B3F418-3A04-865E-1034-0A3E5122F84F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KMC.Tests", "KMC.Tests\KMC.Tests.csproj", "{2FE03047-42CA-CA9F-9496-99BF1A71FF6A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KMC.Web", "KMC.Web\KMC.Web.csproj", "{92945516-2ACE-47F9-92CB-1F5342F8EE11}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{76B3F418-3A04-865E-1034-0A3E5122F84F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{76B3F418-3A04-865E-1034-0A3E5122F84F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{76B3F418-3A04-865E-1034-0A3E5122F84F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{76B3F418-3A04-865E-1034-0A3E5122F84F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2FE03047-42CA-CA9F-9496-99BF1A71FF6A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2FE03047-42CA-CA9F-9496-99BF1A71FF6A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2FE03047-42CA-CA9F-9496-99BF1A71FF6A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2FE03047-42CA-CA9F-9496-99BF1A71FF6A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{92945516-2ACE-47F9-92CB-1F5342F8EE11}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{92945516-2ACE-47F9-92CB-1F5342F8EE11}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{92945516-2ACE-47F9-92CB-1F5342F8EE11}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{92945516-2ACE-47F9-92CB-1F5342F8EE11}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {6DF73F7F-2FDE-4123-8DA9-1CF5582A07A9}
+	EndGlobalSection
+EndGlobal

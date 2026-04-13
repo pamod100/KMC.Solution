@@ -1,0 +1,195 @@
+﻿@{
+    ViewData["Title"] = "FAQ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .page-header {
+        background: linear-gradient(135deg, #0A1931, #1A3D63);
+        color: #fff;
+        padding: 3rem 0 2rem;
+    }
+
+        .page-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: .3rem;
+        }
+
+    .page-body {
+        background: #F6FAFD;
+        padding: 3rem 0;
+        min-height: 60vh;
+    }
+
+    .faq-card {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(10,25,49,0.07);
+        padding: 2rem;
+        margin-bottom: 1rem;
+    }
+
+    .faq-question {
+        font-weight: 700;
+        color: #0A1931;
+        font-size: 1rem;
+        margin-bottom: .5rem;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .faq-answer {
+        color: #6b7280;
+        font-size: .92rem;
+        line-height: 1.8;
+        margin-top: .5rem;
+        display: none;
+    }
+
+        .faq-answer.show {
+            display: block;
+        }
+
+    .faq-icon {
+        color: #4A7FA7;
+        font-size: 1.1rem;
+        transition: transform .2s;
+    }
+
+        .faq-icon.open {
+            transform: rotate(180deg);
+        }
+
+    .faq-category {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.3rem;
+        color: #0A1931;
+        font-weight: 700;
+        margin: 2rem 0 1rem;
+        padding-bottom: .5rem;
+        border-bottom: 2px solid #e5eef5;
+    }
+</style>
+
+<div class="page-header">
+    <div class="container">
+        <h2><i class="bi bi-question-circle me-2"></i>Frequently Asked Questions</h2>
+        <p style="opacity:.75; font-size:.95rem; margin:0;">Find answers to the most common questions about KMC Events</p>
+    </div>
+</div>
+
+<div class="page-body">
+    <div class="container">
+        <div style="max-width:800px; margin:0 auto;">
+
+            <p class="faq-category"><i class="bi bi-person me-2" style="color:#4A7FA7;"></i>General Questions</p>
+
+            <div class="faq-card">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    What is the KMC Events Platform?
+                    <i class="bi bi-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    The KMC Events Platform is the official digital hub of the Kandy Municipal Council for all city events. It allows event organizers to create and manage events, and allows the public to discover, search and register for events happening across Kandy city.
+                </div>
+            </div>
+
+            <div class="faq-card">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Is registration free?
+                    <i class="bi bi-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    Yes! Both creating an account and registering for events on the KMC Events Platform is completely free. No payment is required at any stage.
+                </div>
+            </div>
+
+            <div class="faq-card">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Who can use this platform?
+                    <i class="bi bi-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    Anyone can browse and view events without an account. To register for events, you need to create a Public User account. To create and manage events, you need to register as an Event Organizer.
+                </div>
+            </div>
+
+            <p class="faq-category"><i class="bi bi-person-circle me-2" style="color:#4A7FA7;"></i>Account Questions</p>
+
+            <div class="faq-card">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    How do I create an account?
+                    <i class="bi bi-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    Click the Register button in the navigation bar. Fill in your full name, email address, password and select your role — either Public User or Event Organizer. Click Create Account to complete registration.
+                </div>
+            </div>
+
+            <div class="faq-card">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Can I change my role after registering?
+                    <i class="bi bi-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    Currently, your role is set at the time of registration and cannot be changed. If you need a different role, please contact us at events@kandy.mc.gov.lk.
+                </div>
+            </div>
+
+            <div class="faq-card">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    I forgot my password. What should I do?
+                    <i class="bi bi-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    Please contact the KMC support team at events@kandy.mc.gov.lk or call +94 81 222 2222 and we will assist you in resetting your password.
+                </div>
+            </div>
+
+            <p class="faq-category"><i class="bi bi-calendar-event me-2" style="color:#4A7FA7;"></i>Event Registration Questions</p>
+
+            <div class="faq-card">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    How do I register for an event?
+                    <i class="bi bi-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    Browse the events list and click on an event you are interested in. On the event details page, click the Register Now button. You must be logged in as a Public User to register.
+                </div>
+            </div>
+
+            <div class="faq-card">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    What happens if an event is fully booked?
+                    <i class="bi bi-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    If an event has reached its maximum capacity, you will be added to the Waiting List automatically. You can view your registration status in My Tickets.
+                </div>
+            </div>
+
+            <div class="faq-card">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Where can I view my registered events?
+                    <i class="bi bi-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    After logging in, click on My Tickets in the navigation bar to view all events you have registered for, along with your registration status and event details.
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleFaq(el) {
+        const answer = el.nextElementSibling;
+        const icon = el.querySelector('.faq-icon');
+        answer.classList.toggle('show');
+        icon.classList.toggle('open');
+    }
+</script>

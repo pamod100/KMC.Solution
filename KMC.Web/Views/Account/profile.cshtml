@@ -1,0 +1,326 @@
+﻿@{
+    ViewData["Title"] = "My Profile";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .profile-header {
+        background: linear-gradient(135deg, #0A1931, #1A3D63);
+        color: #fff;
+        padding: 3rem 0 2rem;
+    }
+
+        .profile-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: .3rem;
+        }
+
+    .profile-body {
+        background: #F6FAFD;
+        padding: 2.5rem 0;
+        min-height: 60vh;
+    }
+
+    .profile-card {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(10,25,49,0.07);
+        overflow: hidden;
+        max-width: 650px;
+        margin: 0 auto;
+    }
+
+    .avatar-section {
+        background: linear-gradient(135deg, #0A1931, #1A3D63);
+        padding: 2.5rem;
+        text-align: center;
+    }
+
+    .avatar-circle {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.15);
+        border: 3px solid rgba(255,255,255,0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        font-family: 'Playfair Display', serif;
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #fff;
+    }
+
+    .avatar-name {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: .3rem;
+    }
+
+    .avatar-role {
+        font-size: .85rem;
+        color: rgba(255,255,255,0.7);
+        background: rgba(255,255,255,0.1);
+        border-radius: 20px;
+        padding: .2em .9em;
+        display: inline-block;
+    }
+
+    .profile-form {
+        padding: 2rem 2.5rem;
+    }
+
+        .profile-form h5 {
+            color: #0A1931;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
+            padding-bottom: .7rem;
+            border-bottom: 2px solid #e5eef5;
+        }
+
+    .field-group {
+        margin-bottom: 1.2rem;
+    }
+
+        .field-group label {
+            font-size: .82rem;
+            font-weight: 600;
+            color: #1A3D63;
+            margin-bottom: .4rem;
+            display: block;
+        }
+
+    .input-wrap {
+        position: relative;
+    }
+
+        .input-wrap i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-size: 1rem;
+        }
+
+        .input-wrap input {
+            width: 100%;
+            padding: .75rem 1rem .75rem 2.8rem;
+            border: 1.5px solid #e5eef5;
+            border-radius: 10px;
+            font-size: .95rem;
+            background: #F6FAFD;
+            color: #0A1931;
+            transition: border-color .2s, box-shadow .2s;
+            outline: none;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+            .input-wrap input:focus {
+                border-color: #1A3D63;
+                box-shadow: 0 0 0 3px rgba(26,61,99,0.1);
+                background: #fff;
+            }
+
+            .input-wrap input:disabled {
+                background: #f3f4f6;
+                color: #9ca3af;
+                cursor: not-allowed;
+            }
+
+    .readonly-badge {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: .7rem;
+        background: #e5eef5;
+        color: #9ca3af;
+        border-radius: 6px;
+        padding: .15em .6em;
+    }
+
+    .btn-save {
+        background: linear-gradient(135deg, #0A1931, #1A3D63);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: .85rem 2.5rem;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: opacity .2s, transform .2s;
+        width: 100%;
+    }
+
+        .btn-save:hover {
+            opacity: .92;
+            transform: translateY(-1px);
+        }
+
+    .alert-custom-success {
+        background: #dbeafe;
+        border: 1px solid #93c5fd;
+        color: #1e3a5f;
+        border-radius: 10px;
+        padding: .8rem 1rem;
+        font-size: .9rem;
+        margin-bottom: 1.2rem;
+        display: none;
+    }
+
+    .alert-custom-danger {
+        background: #fee2e2;
+        border: 1px solid #fca5a5;
+        color: #991b1b;
+        border-radius: 10px;
+        padding: .8rem 1rem;
+        font-size: .9rem;
+        margin-bottom: 1.2rem;
+        display: none;
+    }
+</style>
+
+<!-- HEADER -->
+<div class="profile-header">
+    <div class="container">
+        <h2><i class="bi bi-person-circle me-2"></i>My Profile</h2>
+        <p style="opacity:.75; font-size:.95rem; margin:0;">Manage your account information</p>
+    </div>
+</div>
+
+<!-- BODY -->
+<div class="profile-body">
+    <div class="container">
+        <div class="profile-card">
+
+            <!-- AVATAR -->
+            <div class="avatar-section">
+                <div class="avatar-circle" id="avatarInitial">?</div>
+                <p class="avatar-name" id="avatarName">Loading...</p>
+                <span class="avatar-role" id="avatarRole">...</span>
+            </div>
+
+            <!-- FORM -->
+            <div class="profile-form">
+                <div id="successMsg" class="alert-custom-success">
+                    <i class="bi bi-check-circle me-2"></i>Profile updated successfully!
+                </div>
+                <div id="errorMsg" class="alert-custom-danger">
+                    <i class="bi bi-x-circle me-2"></i><span id="errorText"></span>
+                </div>
+
+                <h5><i class="bi bi-pencil me-2" style="color:#4A7FA7;"></i>Edit Information</h5>
+
+                <div class="field-group">
+                    <label>Full Name</label>
+                    <div class="input-wrap">
+                        <i class="bi bi-person"></i>
+                        <input type="text" id="fullName" placeholder="Your full name" />
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label>Phone Number</label>
+                    <div class="input-wrap">
+                        <i class="bi bi-telephone"></i>
+                        <input type="tel" id="phoneNumber" placeholder="+94 77 123 4567" />
+                    </div>
+                </div>
+
+                <h5 class="mt-4">
+                    <i class="bi bi-lock me-2" style="color:#4A7FA7;"></i>Account Info
+                    <small style="font-size:.75rem;color:#9ca3af;font-weight:400;">(read only)</small>
+                </h5>
+
+                <div class="field-group">
+                    <label>Email Address</label>
+                    <div class="input-wrap">
+                        <i class="bi bi-envelope"></i>
+                        <input type="email" id="email" disabled />
+                        <span class="readonly-badge">Read Only</span>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label>Role</label>
+                    <div class="input-wrap">
+                        <i class="bi bi-shield-check"></i>
+                        <input type="text" id="role" disabled />
+                        <span class="readonly-badge">Read Only</span>
+                    </div>
+                </div>
+
+                <button class="btn-save" onclick="saveProfile()">
+                    <i class="bi bi-check-circle me-2"></i>Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    window.onload = function () {
+        const name = '@Context.Session.GetString("UserName")';
+        const role = '@Context.Session.GetString("UserRole")';
+        const email = '@Context.Session.GetString("UserEmail")' || '';
+
+        document.getElementById('fullName').value = name;
+        document.getElementById('email').value = email;
+        document.getElementById('role').value = role;
+        document.getElementById('avatarName').textContent = name;
+        document.getElementById('avatarRole').textContent = role;
+        document.getElementById('avatarInitial').textContent = name ? name.charAt(0).toUpperCase() : '?';
+    };
+
+    async function saveProfile() {
+        const fullName = document.getElementById('fullName').value.trim();
+        const phoneNumber = document.getElementById('phoneNumber').value.trim();
+        const successMsg = document.getElementById('successMsg');
+        const errorMsg = document.getElementById('errorMsg');
+
+        successMsg.style.display = 'none';
+        errorMsg.style.display = 'none';
+
+        if (!fullName) {
+            document.getElementById('errorText').textContent = 'Full name is required.';
+            errorMsg.style.display = 'block';
+            return;
+        }
+
+        const btn = document.querySelector('.btn-save');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Saving...';
+
+        try {
+            const response = await fetch('/Account/UpdateProfile', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ fullName, phoneNumber })
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                successMsg.style.display = 'block';
+                document.getElementById('avatarName').textContent = fullName;
+                document.getElementById('avatarInitial').textContent = fullName.charAt(0).toUpperCase();
+                setTimeout(() => successMsg.style.display = 'none', 3000);
+            } else {
+                document.getElementById('errorText').textContent = data.message || 'Failed to update.';
+                errorMsg.style.display = 'block';
+            }
+        } catch (e) {
+            document.getElementById('errorText').textContent = 'Connection error. Please try again.';
+            errorMsg.style.display = 'block';
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="bi bi-check-circle me-2"></i>Save Changes';
+        }
+    }
+</script>

@@ -1,0 +1,2 @@
+wwwroot\images\kandy-hero.jpg
+wwwroot\images\about.jpg

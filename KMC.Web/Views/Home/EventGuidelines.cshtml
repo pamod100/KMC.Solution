@@ -1,0 +1,145 @@
+﻿@{
+    ViewData["Title"] = "Event Guidelines";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .page-header {
+        background: linear-gradient(135deg, #0A1931, #1A3D63);
+        color: #fff;
+        padding: 3rem 0 2rem;
+    }
+
+        .page-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: .3rem;
+        }
+
+    .page-body {
+        background: #F6FAFD;
+        padding: 3rem 0;
+        min-height: 60vh;
+    }
+
+    .guide-card {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(10,25,49,0.07);
+        padding: 2rem;
+        margin-bottom: 1.5rem;
+    }
+
+        .guide-card h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: #0A1931;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            padding-bottom: .7rem;
+            border-bottom: 2px solid #e5eef5;
+        }
+
+        .guide-card p {
+            color: #6b7280;
+            font-size: .92rem;
+            line-height: 1.8;
+        }
+
+    .rule-item {
+        display: flex;
+        align-items: flex-start;
+        gap: .8rem;
+        margin-bottom: .8rem;
+    }
+
+    .rule-icon {
+        color: #1A3D63;
+        font-size: 1rem;
+        margin-top: 2px;
+        width: 20px;
+        flex-shrink: 0;
+    }
+
+    .rule-text {
+        color: #374151;
+        font-size: .92rem;
+        line-height: 1.7;
+    }
+
+    .warning-box {
+        background: #fee2e2;
+        border-left: 4px solid #dc2626;
+        border-radius: 8px;
+        padding: 1rem 1.2rem;
+        margin-top: 1rem;
+        font-size: .88rem;
+        color: #991b1b;
+    }
+
+    .tip-box {
+        background: #e8f0f8;
+        border-left: 4px solid #1A3D63;
+        border-radius: 8px;
+        padding: 1rem 1.2rem;
+        margin-top: 1rem;
+        font-size: .88rem;
+        color: #1A3D63;
+    }
+</style>
+
+<div class="page-header">
+    <div class="container">
+        <h2><i class="bi bi-shield-check me-2"></i>Event Guidelines</h2>
+        <p style="opacity:.75; font-size:.95rem; margin:0;">Rules and standards for all events listed on the KMC Events Platform</p>
+    </div>
+</div>
+
+<div class="page-body">
+    <div class="container">
+        <div style="max-width:800px; margin:0 auto;">
+
+            <div class="guide-card">
+                <h5><i class="bi bi-check-circle me-2" style="color:#4A7FA7;"></i>Acceptable Event Types</h5>
+                <p>The KMC Events Platform supports the following event categories:</p>
+                <div class="rule-item"><i class="bi bi-check2 rule-icon"></i><span class="rule-text"><strong>Community</strong> — Public gatherings, neighbourhood meetings, volunteer activities</span></div>
+                <div class="rule-item"><i class="bi bi-check2 rule-icon"></i><span class="rule-text"><strong>Music</strong> — Concerts, live performances, music festivals</span></div>
+                <div class="rule-item"><i class="bi bi-check2 rule-icon"></i><span class="rule-text"><strong>Sports</strong> — Competitions, fitness events, tournaments</span></div>
+                <div class="rule-item"><i class="bi bi-check2 rule-icon"></i><span class="rule-text"><strong>Education</strong> — Workshops, seminars, training programs</span></div>
+                <div class="rule-item"><i class="bi bi-check2 rule-icon"></i><span class="rule-text"><strong>Culture</strong> — Cultural festivals, heritage events, art exhibitions</span></div>
+                <div class="rule-item"><i class="bi bi-check2 rule-icon"></i><span class="rule-text"><strong>Food</strong> — Food festivals, culinary events, cooking workshops</span></div>
+                <div class="rule-item"><i class="bi bi-check2 rule-icon"></i><span class="rule-text"><strong>Business</strong> — Networking events, trade fairs, business conferences</span></div>
+            </div>
+
+            <div class="guide-card">
+                <h5><i class="bi bi-pencil-square me-2" style="color:#4A7FA7;"></i>Event Content Standards</h5>
+                <div class="rule-item"><i class="bi bi-check2 rule-icon"></i><span class="rule-text">Event titles must be clear, accurate and descriptive.</span></div>
+                <div class="rule-item"><i class="bi bi-check2 rule-icon"></i><span class="rule-text">Descriptions must accurately represent the event content and what participants can expect.</span></div>
+                <div class="rule-item"><i class="bi bi-check2 rule-icon"></i><span class="rule-text">Location must be a valid and specific address within the Kandy area.</span></div>
+                <div class="rule-item"><i class="bi bi-check2 rule-icon"></i><span class="rule-text">Event date must be a future date — past dates are not accepted.</span></div>
+                <div class="rule-item"><i class="bi bi-check2 rule-icon"></i><span class="rule-text">Maximum participant limit must reflect the realistic capacity of the venue.</span></div>
+                <div class="warning-box"><i class="bi bi-exclamation-triangle me-2"></i><strong>Note:</strong> Events with misleading information, inappropriate content or fake details will be removed from the platform.</div>
+            </div>
+
+            <div class="guide-card">
+                <h5><i class="bi bi-x-circle me-2" style="color:#4A7FA7;"></i>Prohibited Events</h5>
+                <p>The following types of events are strictly not permitted on the KMC Events Platform:</p>
+                <div class="rule-item"><i class="bi bi-x-lg rule-icon" style="color:#dc2626;"></i><span class="rule-text">Events promoting illegal activities or violating Sri Lankan law</span></div>
+                <div class="rule-item"><i class="bi bi-x-lg rule-icon" style="color:#dc2626;"></i><span class="rule-text">Events with discriminatory, hateful or offensive content</span></div>
+                <div class="rule-item"><i class="bi bi-x-lg rule-icon" style="color:#dc2626;"></i><span class="rule-text">Events that are misleading or fraudulent in nature</span></div>
+                <div class="rule-item"><i class="bi bi-x-lg rule-icon" style="color:#dc2626;"></i><span class="rule-text">Duplicate or spam event listings</span></div>
+                <div class="rule-item"><i class="bi bi-x-lg rule-icon" style="color:#dc2626;"></i><span class="rule-text">Events promoting commercial products without KMC approval</span></div>
+            </div>
+
+            <div class="guide-card">
+                <h5><i class="bi bi-person-badge me-2" style="color:#4A7FA7;"></i>Organizer Responsibilities</h5>
+                <div class="rule-item"><i class="bi bi-check2 rule-icon"></i><span class="rule-text">You are responsible for ensuring your event information is accurate and up to date.</span></div>
+                <div class="rule-item"><i class="bi bi-check2 rule-icon"></i><span class="rule-text">If your event is cancelled or postponed, please update or delete it immediately to avoid inconvenience to registered participants.</span></div>
+                <div class="rule-item"><i class="bi bi-check2 rule-icon"></i><span class="rule-text">Only the organizer who created an event can edit or delete it.</span></div>
+                <div class="rule-item"><i class="bi bi-check2 rule-icon"></i><span class="rule-text">You must comply with all applicable laws and regulations when organizing events.</span></div>
+                <div class="tip-box"><i class="bi bi-envelope me-2"></i>For any questions regarding event guidelines, contact us at <strong>events@kandy.mc.gov.lk</strong></div>
+            </div>
+
+        </div>
+    </div>
+</div>

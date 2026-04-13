@@ -1,0 +1,333 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - KMC Events</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --kmc-green: #1A3D63;
+            --kmc-gold: #4A7FA7;
+            --kmc-cream: #F6FAFD;
+            --kmc-dark: #0A1931;
+            --kmc-text: #1A3D63;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--kmc-text);
+            background: #F6FAFD;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, .brand-title {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .navbar {
+            background: #0A1931 !important;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #fff !important;
+            letter-spacing: 0.5px;
+        }
+
+            .navbar-brand span {
+                color: #4A7FA7;
+            }
+
+        .nav-link {
+            color: rgba(255,255,255,0.85) !important;
+            font-weight: 500;
+            transition: color .2s;
+        }
+
+            .nav-link:hover {
+                color: #B3CFE5 !important;
+            }
+
+        .btn-kmc {
+            background: #1A3D63;
+            color: #fff;
+            border: none;
+        }
+
+            .btn-kmc:hover {
+                background: #0A1931;
+                color: #fff;
+            }
+
+        .btn-kmc-gold {
+            background: #4A7FA7;
+            color: #fff;
+            border: none;
+        }
+
+            .btn-kmc-gold:hover {
+                background: #1A3D63;
+                color: #fff;
+            }
+
+        .badge-category {
+            background: #1A3D63;
+            color: #fff;
+            font-size: .75rem;
+            padding: .3em .7em;
+            border-radius: 20px;
+        }
+
+        .alert-success {
+            background: #dbeafe;
+            border-color: #93c5fd;
+            color: #1e3a5f;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: #0A1931;
+            color: rgba(255,255,255,0.75);
+            padding: 4rem 0 0;
+            margin-top: auto;
+        }
+
+            footer h5 {
+                color: #fff;
+                font-weight: 700;
+                font-size: 1rem;
+                margin-bottom: 1.2rem;
+                letter-spacing: .3px;
+            }
+
+            footer p {
+                font-size: .88rem;
+                line-height: 1.8;
+            }
+
+            footer a {
+                color: rgba(255,255,255,0.65);
+                text-decoration: none;
+                font-size: .88rem;
+                transition: color .2s;
+                display: block;
+                margin-bottom: .5rem;
+            }
+
+                footer a:hover {
+                    color: #B3CFE5;
+                }
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+            .footer-brand span {
+                color: #4A7FA7;
+            }
+
+        .social-icons {
+            display: flex;
+            gap: .7rem;
+            margin-top: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all .2s;
+        }
+
+            .social-icon:hover {
+                background: #4A7FA7;
+                border-color: #4A7FA7;
+                color: #fff;
+            }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: .7rem;
+            margin-bottom: .8rem;
+            font-size: .88rem;
+        }
+
+            .footer-contact-item i {
+                color: #4A7FA7;
+                font-size: 1rem;
+                width: 20px;
+                margin-top: 2px;
+            }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding: 1.2rem 0;
+            margin-top: 3rem;
+        }
+
+            .footer-bottom p {
+                font-size: .82rem;
+                color: rgba(255,255,255,0.45);
+                margin: 0;
+            }
+
+            .footer-bottom a {
+                color: #4A7FA7;
+                display: inline;
+                margin: 0 .5rem;
+                font-size: .82rem;
+            }
+    </style>
+    @RenderSection("Styles", required: false)
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="/"><i class="bi bi-buildings me-2"></i>KMC <span>Events</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="/#home"><i class="bi bi-house me-1"></i>Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/Events"><i class="bi bi-calendar-event me-1"></i>Events</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/#about"><i class="bi bi-info-circle me-1"></i>About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/#location"><i class="bi bi-geo-alt me-1"></i>Location</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/#contact"><i class="bi bi-envelope me-1"></i>Contact</a></li>
+                </ul>
+                <ul class="navbar-nav">
+                    @if (Context.Session.GetString("Token") != null)
+                    {
+                        <li class="nav-item"><a class="nav-link text-warning" href="/Account/Profile"><i class="bi bi-person-circle me-1"></i>@Context.Session.GetString("UserName")</a></li>
+                        @if (Context.Session.GetString("UserRole") == "Organizer")
+                        {
+                            <li class="nav-item"><a class="nav-link" href="/Organizer/Dashboard"><i class="bi bi-speedometer2 me-1"></i>Dashboard</a></li>
+                        }
+                        else
+                        {
+                            <li class="nav-item"><a class="nav-link" href="/Organizer/MyRegistrations"><i class="bi bi-ticket me-1"></i>My Tickets</a></li>
+                        }
+                        <li class="nav-item"><a class="nav-link" href="/Account/Logout"><i class="bi bi-box-arrow-right me-1"></i>Logout</a></li>
+                    }
+                    else
+                    {
+                        <li class="nav-item"><a class="nav-link" href="/Account/Login"><i class="bi bi-box-arrow-in-right me-1"></i>Login</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/Account/Register"><i class="bi bi-person-plus me-1"></i>Register</a></li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main style="flex:1;">
+        @if (TempData["Success"] != null)
+        {
+            <div class="container mt-3">
+                <div class="alert alert-success alert-dismissible fade show">
+                    <i class="bi bi-check-circle me-2"></i>@TempData["Success"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            </div>
+        }
+        @RenderBody()
+    </main>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="row g-5">
+
+                <!-- BRAND -->
+                <div class="col-lg-4 col-md-6">
+                    <span class="footer-brand"><i class="bi bi-buildings me-2"></i>KMC <span>Events</span></span>
+                    <p>Kandy Municipal Council Events Platform is the official digital hub for all city events in Kandy, Sri Lanka. Connecting the community through culture, sports and celebration.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-youtube"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- HELPFUL LINKS -->
+                <div class="col-lg-2 col-md-6">
+                    <h5>Helpful Links</h5>
+                    <a href="/Events">All Events</a>
+                    <a href="/Account/Register">Create Account</a>
+                    <a href="/Account/Login">Sign In</a>
+                   
+                </div>
+
+                <!-- ABOUT -->
+                <div class="col-lg-3 col-md-6">
+                    <h5>About Us</h5>
+                    <a href="/#about">Who We Are</a>
+                    <a href="/Home/FAQ">FAQ</a>
+                    <a href="/Home/OrganizerGuide">Organizer Guide</a>
+                    <a href="/Home/EventGuidelines">Event Guidelines</a>
+                </div>
+
+                <!-- CONTACT -->
+                <div class="col-lg-3 col-md-6">
+                    <h5>Contact</h5>
+                    <a href="https://wa.me/0767226743" target="_blank" class="footer-contact-item" style="text-decoration:none; display:flex;">
+                        <i class="bi bi-whatsapp"></i>
+                        <span>WhatsApp: +94 76 722 6743</span>
+                    </a>
+                    <a href="mailto:events@kandy.mc.gov.lk" class="footer-contact-item" style="text-decoration:none; display:flex;">
+                        <i class="bi bi-envelope"></i>
+                        <span>events@@kandy.mc.gov.lk</span>
+                    </a>
+                    <a href="tel:+94812222222" class="footer-contact-item" style="text-decoration:none; display:flex;">
+                        <i class="bi bi-telephone"></i>
+                        <span>+94 81 222 2222</span>
+                    </a>
+                    <div class="footer-contact-item">
+                        <i class="bi bi-geo-alt"></i>
+                        <span>Kandy Municipal Council, Kandy 20000, Sri Lanka</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- BOTTOM BAR -->
+        <div class="footer-bottom">
+            <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <p>© 2026 Kandy Municipal Council. All rights reserved.</p>
+                <p>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Use</a>
+                    <a href="#">Contact</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

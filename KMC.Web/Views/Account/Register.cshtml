@@ -1,0 +1,439 @@
+﻿@{
+    ViewData["Title"] = "Create Account";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .register-page {
+        min-height: 88vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #F6FAFD;
+        padding: 2rem;
+    }
+
+    .register-card {
+        display: flex;
+        width: 100%;
+        max-width: 950px;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(10,25,49,0.18);
+    }
+
+    .register-left {
+        flex: 1;
+        background: url('/images/kandy-hero.jpg') center center / cover no-repeat;
+        position: relative;
+        min-height: 500px;
+        display: flex;
+        align-items: flex-end;
+        padding: 2.5rem;
+    }
+
+        .register-left::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(160deg, rgba(10,25,49,0.5) 0%, rgba(26,61,99,0.85) 100%);
+        }
+
+    .register-left-content {
+        position: relative;
+        z-index: 1;
+        color: #fff;
+    }
+
+        .register-left-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: .5rem;
+        }
+
+        .register-left-content p {
+            opacity: .85;
+            font-size: .95rem;
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+    .register-right {
+        flex: 1.2;
+        background: #fff;
+        padding: 2.5rem 2.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        overflow-y: auto;
+    }
+
+    .register-logo {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #0A1931;
+        margin-bottom: 1.5rem;
+    }
+
+        .register-logo span {
+            color: #4A7FA7;
+        }
+
+    .register-right h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.8rem;
+        color: #0A1931;
+        margin-bottom: .3rem;
+    }
+
+    .register-subtitle {
+        color: #9ca3af;
+        font-size: .9rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .field-group {
+        margin-bottom: 1rem;
+    }
+
+        .field-group label {
+            font-size: .82rem;
+            font-weight: 600;
+            color: #1A3D63;
+            margin-bottom: .4rem;
+            display: block;
+        }
+
+    .input-wrap {
+        position: relative;
+    }
+
+        .input-wrap i.left-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-size: 1rem;
+            pointer-events: none;
+        }
+
+        .input-wrap i.right-icon {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .input-wrap input {
+            width: 100%;
+            padding: .75rem 2.8rem .75rem 2.8rem;
+            border: 1.5px solid #e5eef5;
+            border-radius: 10px;
+            font-size: .95rem;
+            background: #F6FAFD;
+            color: #0A1931;
+            transition: border-color .2s, box-shadow .2s;
+            outline: none;
+        }
+
+            .input-wrap input:focus {
+                border-color: #1A3D63;
+                box-shadow: 0 0 0 3px rgba(26,61,99,0.1);
+                background: #fff;
+            }
+
+    .role-label {
+        font-size: .82rem;
+        font-weight: 600;
+        color: #1A3D63;
+        margin-bottom: .6rem;
+        display: block;
+    }
+
+    .role-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: .8rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .role-card {
+        border: 1.5px solid #e5eef5;
+        border-radius: 12px;
+        padding: 1rem;
+        cursor: pointer;
+        transition: all .2s;
+        text-align: center;
+        background: #F6FAFD;
+    }
+
+        .role-card:hover {
+            border-color: #4A7FA7;
+            background: #eef4fa;
+        }
+
+        .role-card.selected {
+            border-color: #1A3D63;
+            background: #e8f0f8;
+        }
+
+        .role-card i {
+            font-size: 1.6rem;
+            color: #4A7FA7;
+        }
+
+        .role-card.selected i {
+            color: #1A3D63;
+        }
+
+        .role-card p.role-name {
+            font-size: .82rem;
+            font-weight: 700;
+            color: #0A1931;
+            margin: .4rem 0 .2rem;
+        }
+
+        .role-card p.role-desc {
+            font-size: .72rem;
+            color: #9ca3af;
+            margin: 0;
+        }
+
+    .btn-register {
+        width: 100%;
+        padding: .85rem;
+        background: linear-gradient(135deg, #0A1931, #1A3D63);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: opacity .2s, transform .2s;
+    }
+
+        .btn-register:hover {
+            opacity: .92;
+            transform: translateY(-1px);
+        }
+
+    .divider {
+        text-align: center;
+        color: #9ca3af;
+        font-size: .82rem;
+        margin: 1rem 0;
+        position: relative;
+    }
+
+        .divider::before, .divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 42%;
+            height: 1px;
+            background: #e5eef5;
+        }
+
+        .divider::before {
+            left: 0;
+        }
+
+        .divider::after {
+            right: 0;
+        }
+
+    .login-link {
+        text-align: center;
+        font-size: .88rem;
+        color: #6b7280;
+    }
+
+        .login-link a {
+            color: #1A3D63;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+            .login-link a:hover {
+                text-decoration: underline;
+            }
+
+    @@media (max-width: 768px) {
+        .register-left {
+            display: none;
+        }
+
+        .register-right {
+            padding: 2rem 1.5rem;
+        }
+    }
+</style>
+
+<div class="register-page">
+    <div class="register-card">
+        <!-- LEFT SIDE -->
+        <div class="register-left">
+            <div class="register-left-content">
+                <h2>Join KMC Events</h2>
+                <p>Create your account to discover, register and manage events across Kandy city.</p>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="register-right">
+            <div class="register-logo">
+                <i class="bi bi-buildings me-2"></i>KMC <span>Events</span>
+            </div>
+            <h3>Create Account</h3>
+            <p class="register-subtitle">Join the KMC Events Platform today</p>
+
+            <!-- ERROR BOX -->
+            <div id="errorBox" class="alert alert-danger py-2 small" style="display:none;border-radius:10px;"></div>
+
+            <!-- SUCCESS BOX -->
+            <div id="successBox" style="display:none;border-radius:10px;background:#dbeafe;border:1px solid #93c5fd;color:#1e3a5f;font-weight:600;text-align:center;padding:.8rem 1rem;margin-bottom:1rem;font-size:.9rem;">
+                <i class="bi bi-check-circle me-2"></i>Account created successfully! Redirecting...
+            </div>
+
+            <div class="field-group">
+                <label>Full Name</label>
+                <div class="input-wrap">
+                    <i class="bi bi-person left-icon"></i>
+                    <input type="text" id="fullName" placeholder="Your full name" autocomplete="off" />
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label>Email Address</label>
+                <div class="input-wrap">
+                    <i class="bi bi-envelope left-icon"></i>
+                    <input type="email" id="email" placeholder="your@email.com" autocomplete="off" />
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label>Password</label>
+                <div class="input-wrap">
+                    <i class="bi bi-lock left-icon"></i>
+                    <input type="password" id="password" placeholder="Minimum 6 characters" autocomplete="new-password" />
+                    <i class="bi bi-eye-slash right-icon" id="togglePassword" onclick="togglePass('password','togglePassword')"></i>
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label>Phone Number</label>
+                <div class="input-wrap">
+                    <i class="bi bi-telephone left-icon"></i>
+                    <input type="tel" id="phoneNumber" placeholder="+94 77 123 4567" autocomplete="off" />
+                </div>
+            </div>
+
+            <span class="role-label">I want to register as:</span>
+            <div class="role-grid">
+                <div class="role-card selected" id="cardPublic" onclick="selectRole(0)">
+                    <i class="bi bi-person-circle"></i>
+                    <p class="role-name">Public User</p>
+                    <p class="role-desc">Browse & register for events</p>
+                </div>
+                <div class="role-card" id="cardOrganizer" onclick="selectRole(1)">
+                    <i class="bi bi-calendar-check"></i>
+                    <p class="role-name">Event Organizer</p>
+                    <p class="role-desc">Create & manage events</p>
+                </div>
+            </div>
+
+            <button class="btn-register" id="registerBtn" onclick="submitRegister()">
+                <i class="bi bi-person-check me-2"></i>Create Account
+            </button>
+
+            <div class="divider">or</div>
+
+            <div class="login-link">
+                Already have an account? <a href="/Account/Login">Sign In</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let selectedRole = 0;
+
+    function togglePass(inputId, iconId) {
+        const input = document.getElementById(inputId);
+        const icon = document.getElementById(iconId);
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.classList.remove('bi-eye-slash');
+            icon.classList.add('bi-eye');
+        } else {
+            input.type = 'password';
+            icon.classList.remove('bi-eye');
+            icon.classList.add('bi-eye-slash');
+        }
+    }
+
+    function selectRole(role) {
+        selectedRole = role;
+        document.getElementById('cardPublic').classList.toggle('selected', role === 0);
+        document.getElementById('cardOrganizer').classList.toggle('selected', role === 1);
+    }
+
+    async function submitRegister() {
+        const fullName = document.getElementById('fullName').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value.trim();
+        const phoneNumber = document.getElementById('phoneNumber').value.trim();
+        const errorBox = document.getElementById('errorBox');
+        const successBox = document.getElementById('successBox');
+
+        errorBox.style.display = 'none';
+        successBox.style.display = 'none';
+
+        if (!fullName || !email || !password) {
+            errorBox.innerText = 'Please fill in all required fields.';
+            errorBox.style.display = 'block';
+            return;
+        }
+        if (password.length < 6) {
+            errorBox.innerText = 'Password must be at least 6 characters.';
+            errorBox.style.display = 'block';
+            return;
+        }
+
+        const btn = document.getElementById('registerBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Creating account...';
+
+        try {
+            const response = await fetch('/Account/RegisterAjax', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ fullName, email, password, role: selectedRole, phoneNumber: phoneNumber })
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                successBox.style.display = 'block';
+                errorBox.style.display = 'none';
+                btn.innerHTML = '<i class="bi bi-check-circle me-2"></i>Account Created!';
+                setTimeout(() => window.location.href = data.redirectUrl, 2000);
+            } else {
+                errorBox.innerText = data.message || 'Registration failed.';
+                errorBox.style.display = 'block';
+                btn.disabled = false;
+                btn.innerHTML = '<i class="bi bi-person-check me-2"></i>Create Account';
+            }
+        } catch (e) {
+            errorBox.innerText = 'Connection error. Please try again.';
+            errorBox.style.display = 'block';
+            btn.disabled = false;
+            btn.innerHTML = '<i class="bi bi-person-check me-2"></i>Create Account';
+        }
+    }
+</script>

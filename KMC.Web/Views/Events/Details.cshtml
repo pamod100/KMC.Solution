@@ -1,0 +1,379 @@
+@model KMC.Web.Models.EventViewModel
+@{
+    ViewData["Title"] = Model.Title;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .detail-hero {
+        background: linear-gradient(135deg, #0A1931, #1A3D63);
+        color: #fff;
+        padding: 3rem 0 2rem;
+    }
+
+        .detail-hero .category-badge {
+            background: rgba(179,207,229,0.2);
+            color: #B3CFE5;
+            border: 1px solid rgba(179,207,229,0.4);
+            border-radius: 20px;
+            padding: .3em .9em;
+            font-size: .8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: .8rem;
+        }
+
+        .detail-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .detail-hero .meta-item {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            color: rgba(255,255,255,0.8);
+            font-size: .9rem;
+            margin-right: 1.5rem;
+            margin-bottom: .5rem;
+        }
+
+            .detail-hero .meta-item i {
+                color: #B3CFE5;
+            }
+
+    .breadcrumb-item a {
+        color: #B3CFE5;
+        text-decoration: none;
+    }
+
+    .breadcrumb-item.active {
+        color: rgba(255,255,255,0.6);
+    }
+
+    .breadcrumb-item + .breadcrumb-item::before {
+        color: rgba(255,255,255,0.4);
+    }
+
+    .detail-body {
+        background: #F6FAFD;
+        padding: 3rem 0;
+    }
+
+    .about-card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 2rem;
+        box-shadow: 0 4px 20px rgba(10,25,49,0.07);
+        margin-bottom: 1.5rem;
+    }
+
+        .about-card h5 {
+            color: #0A1931;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            padding-bottom: .7rem;
+            border-bottom: 2px solid #e5eef5;
+        }
+
+        .about-card p {
+            color: #4b5563;
+            line-height: 1.8;
+        }
+
+    .organizer-row {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem;
+        background: #F6FAFD;
+        border-radius: 12px;
+        margin-top: 1rem;
+    }
+
+    .organizer-avatar {
+        width: 46px;
+        height: 46px;
+        background: linear-gradient(135deg, #0A1931, #1A3D63);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 1.2rem;
+        flex-shrink: 0;
+    }
+
+    .organizer-info p {
+        margin: 0;
+    }
+
+    .organizer-info .name {
+        font-weight: 700;
+        color: #0A1931;
+        font-size: .95rem;
+    }
+
+    .organizer-info .role {
+        font-size: .8rem;
+        color: #9ca3af;
+    }
+
+    .register-card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 2rem;
+        box-shadow: 0 4px 20px rgba(10,25,49,0.07);
+        position: sticky;
+        top: 1rem;
+    }
+
+        .register-card h5 {
+            color: #0A1931;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 1.2rem;
+            padding-bottom: .7rem;
+            border-bottom: 2px solid #e5eef5;
+        }
+
+    .spots-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: .5rem;
+    }
+
+        .spots-row span {
+            font-size: .85rem;
+            color: #6b7280;
+        }
+
+        .spots-row strong {
+            color: #0A1931;
+        }
+
+    .progress-custom {
+        background: #e5eef5;
+        border-radius: 10px;
+        height: 8px;
+        overflow: hidden;
+        margin-bottom: .8rem;
+    }
+
+        .progress-custom .fill {
+            background: linear-gradient(90deg, #0A1931, #4A7FA7);
+            height: 100%;
+            border-radius: 10px;
+            transition: width .3s;
+        }
+
+    .spots-available {
+        text-align: center;
+        font-size: .85rem;
+        color: #4A7FA7;
+        font-weight: 600;
+        margin-bottom: 1.2rem;
+    }
+
+    .btn-register-now {
+        width: 100%;
+        padding: .9rem;
+        background: linear-gradient(135deg, #0A1931, #1A3D63);
+        color: #fff;
+        border: none;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: opacity .2s, transform .2s;
+    }
+
+        .btn-register-now:hover {
+            opacity: .92;
+            transform: translateY(-1px);
+        }
+
+    .free-note {
+        text-align: center;
+        font-size: .8rem;
+        color: #9ca3af;
+        margin-top: .8rem;
+    }
+
+        .free-note i {
+            color: #4A7FA7;
+        }
+
+    .info-pills {
+        display: flex;
+        flex-direction: column;
+        gap: .7rem;
+        margin-top: 1.2rem;
+    }
+
+    .info-pill {
+        display: flex;
+        align-items: center;
+        gap: .8rem;
+        padding: .8rem 1rem;
+        background: #F6FAFD;
+        border-radius: 10px;
+        font-size: .88rem;
+        color: #1A3D63;
+    }
+
+        .info-pill i {
+            color: #4A7FA7;
+            font-size: 1.1rem;
+            width: 20px;
+            text-align: center;
+        }
+</style>
+
+<!-- HERO HEADER -->
+<div class="detail-hero">
+    <div class="container">
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                <li class="breadcrumb-item"><a href="/Events">Events</a></li>
+                <li class="breadcrumb-item active">@Model.Title</li>
+            </ol>
+        </nav>
+        <span class="category-badge">
+            <i class="bi bi-tag me-1"></i>@Model.CategoryName
+        </span>
+        <h1>@Model.Title</h1>
+        <div class="flex-wrap d-flex">
+            <span class="meta-item"><i class="bi bi-calendar3"></i>@Model.EventDate.ToString("dddd, dd MMMM yyyy")</span>
+            <span class="meta-item"><i class="bi bi-clock"></i>@Model.EventDate.ToString("hh:mm tt")</span>
+            <span class="meta-item"><i class="bi bi-geo-alt"></i>@Model.Location</span>
+        </div>
+    </div>
+</div>
+
+<!-- BODY -->
+<div class="detail-body">
+    <div class="container">
+        <div class="row g-4">
+            <!-- LEFT -->
+            <div class="col-lg-8">
+                <div class="about-card">
+                    <h5><i class="bi bi-info-circle me-2" style="color:#4A7FA7"></i>About this Event</h5>
+                    <p>@Model.Description</p>
+
+                    <div class="organizer-row">
+                        <div class="organizer-avatar">
+                            <i class="bi bi-person"></i>
+                        </div>
+                        <div class="organizer-info">
+                            <p class="name">@Model.OrganizerName</p>
+                            <p class="role">Event Organizer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-card">
+                    <h5><i class="bi bi-map me-2" style="color:#4A7FA7"></i>Event Details</h5>
+                    <div class="info-pills">
+                        <div class="info-pill">
+                            <i class="bi bi-calendar-event"></i>
+                            <span><strong>Date:</strong> @Model.EventDate.ToString("dddd, dd MMMM yyyy")</span>
+                        </div>
+                        <div class="info-pill">
+                            <i class="bi bi-clock"></i>
+                            <span><strong>Time:</strong> @Model.EventDate.ToString("hh:mm tt")</span>
+                        </div>
+                        <div class="info-pill">
+                            <i class="bi bi-geo-alt"></i>
+                            <span><strong>Location:</strong> @Model.Location</span>
+                        </div>
+                        <div class="info-pill">
+                            <i class="bi bi-people"></i>
+                            <span><strong>Capacity:</strong> @Model.MaxParticipants participants</span>
+                        </div>
+                        <div class="info-pill">
+                            <i class="bi bi-tag"></i>
+                            <span><strong>Category:</strong> @Model.CategoryName</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT -->
+            <div class="col-lg-4">
+                <div class="register-card">
+                    <h5><i class="bi bi-ticket-perforated me-2" style="color:#4A7FA7"></i>Registration</h5>
+
+                    <div class="spots-row">
+                        <span>Spots Filled</span>
+                        <strong>@Model.CurrentRegistrations / @Model.MaxParticipants</strong>
+                    </div>
+                    <div class="progress-custom">
+                        <div class="fill" style="width:@(Model.MaxParticipants > 0 ? (Model.CurrentRegistrations * 100 / Model.MaxParticipants) : 0)%"></div>
+                    </div>
+                    <p class="spots-available">
+                        <i class="bi bi-check-circle me-1"></i>@Model.SpotsAvailable spots available
+                    </p>
+
+                    @if (Context.Session.GetString("UserRole") == "Organizer")
+                    {
+                        <div style="background:#e8f0f8; border-radius:10px; padding:1rem; text-align:center;">
+                            <i class="bi bi-info-circle me-2" style="color:#4A7FA7;"></i>
+                            <span style="color:#1A3D63; font-size:.9rem;">Organizers cannot register for events.</span>
+                        </div>
+                    }
+                    else if (Model.SpotsAvailable > 0)
+                    {
+                        <button onclick="registerForEvent(@Model.Id)" class="btn-register-now" id="regBtn">
+                            <i class="bi bi-ticket-perforated me-2"></i>Register Now
+                        </button>
+                    }
+                    else
+                    {
+                        <button class="btn-register-now" style="background:#9ca3af;cursor:not-allowed;" disabled>
+                            <i class="bi bi-x-circle me-2"></i>Fully Booked
+                        </button>
+                    }
+
+                    <p class="free-note">
+                        <i class="bi bi-shield-check me-1"></i>Free registration. No payment required.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    async function registerForEvent(eventId) {
+        const btn = document.getElementById('regBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Registering...';
+        try {
+            const response = await fetch('/Events/RegisterAjax', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ eventId: eventId })
+            });
+            const data = await response.json();
+            if (data.success) {
+                btn.innerHTML = '<i class="bi bi-check-circle me-2"></i>Registered!';
+                btn.style.background = 'linear-gradient(135deg, #065f46, #059669)';
+                setTimeout(() => window.location.href = '/Organizer/MyRegistrations', 1500);
+            } else {
+                alert(data.message || 'Registration failed. Please login first.');
+                btn.disabled = false;
+                btn.innerHTML = '<i class="bi bi-ticket-perforated me-2"></i>Register Now';
+                if (data.redirectToLogin) window.location.href = '/Account/Login';
+            }
+        } catch (e) {
+            alert('Connection error. Please try again.');
+            btn.disabled = false;
+            btn.innerHTML = '<i class="bi bi-ticket-perforated me-2"></i>Register Now';
+        }
+    }
+</script>

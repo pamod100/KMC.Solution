@@ -1,0 +1,281 @@
+﻿@model List<KMC.Web.Models.RegistrationViewModel>
+@{
+    ViewData["Title"] = "Event Registrations";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .reg-header {
+        background: linear-gradient(135deg, #0A1931, #1A3D63);
+        color: #fff;
+        padding: 3rem 0 2rem;
+    }
+
+        .reg-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: .3rem;
+        }
+
+    .breadcrumb-item a {
+        color: #B3CFE5;
+        text-decoration: none;
+    }
+
+    .breadcrumb-item.active {
+        color: rgba(255,255,255,0.6);
+    }
+
+    .breadcrumb-item + .breadcrumb-item::before {
+        color: rgba(255,255,255,0.4);
+    }
+
+    .btn-back {
+        background: rgba(255,255,255,0.12);
+        color: #fff;
+        border: 1px solid rgba(255,255,255,0.25);
+        border-radius: 8px;
+        padding: .5rem 1.2rem;
+        font-size: .88rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all .2s;
+        display: inline-flex;
+        align-items: center;
+        gap: .4rem;
+    }
+
+        .btn-back:hover {
+            background: rgba(255,255,255,0.2);
+            color: #fff;
+        }
+
+    .reg-body {
+        background: #F6FAFD;
+        padding: 2.5rem 0;
+        min-height: 60vh;
+    }
+
+    .reg-card {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(10,25,49,0.07);
+        overflow: hidden;
+    }
+
+    .reg-card-header {
+        padding: 1.3rem 1.8rem;
+        border-bottom: 1px solid #e5eef5;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+        .reg-card-header h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: #0A1931;
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+    .reg-count {
+        background: #e8f0f8;
+        color: #1A3D63;
+        border-radius: 20px;
+        padding: .2em .9em;
+        font-size: .8rem;
+        font-weight: 600;
+    }
+
+    .table {
+        margin: 0;
+    }
+
+        .table thead th {
+            background: #F6FAFD;
+            font-weight: 600;
+            color: #1A3D63;
+            font-size: .82rem;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            padding: .9rem 1.5rem;
+            border-bottom: 1px solid #e5eef5;
+        }
+
+        .table tbody td {
+            padding: 1rem 1.5rem;
+            vertical-align: middle;
+            border-bottom: 1px solid #f0f6fc;
+            font-size: .9rem;
+            color: #374151;
+        }
+
+        .table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table tbody tr:hover td {
+            background: #F6FAFD;
+        }
+
+    .user-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #0A1931, #1A3D63);
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: .85rem;
+        font-weight: 700;
+        margin-right: .7rem;
+        flex-shrink: 0;
+    }
+
+    .user-name {
+        font-weight: 700;
+        color: #0A1931;
+    }
+
+    .user-email {
+        font-size: .83rem;
+        color: #9ca3af;
+    }
+
+    .status-confirmed {
+        background: #dbeafe;
+        color: #1e3a5f;
+        border-radius: 20px;
+        padding: .25em .9em;
+        font-size: .78rem;
+        font-weight: 600;
+    }
+
+    .status-waitinglist {
+        background: #fef3c7;
+        color: #92400e;
+        border-radius: 20px;
+        padding: .25em .9em;
+        font-size: .78rem;
+        font-weight: 600;
+    }
+
+    .status-cancelled {
+        background: #fee2e2;
+        color: #991b1b;
+        border-radius: 20px;
+        padding: .25em .9em;
+        font-size: .78rem;
+        font-weight: 600;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        color: #9ca3af;
+    }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: #B3CFE5;
+        }
+</style>
+
+<!-- HEADER -->
+<div class="reg-header">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+            <div>
+                <nav aria-label="breadcrumb" class="mb-2">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="/Organizer/Dashboard">Dashboard</a></li>
+                        <li class="breadcrumb-item active">Event Registrations</li>
+                    </ol>
+                </nav>
+                <h2><i class="bi bi-people me-2"></i>Event Registrations</h2>
+                <p style="opacity:.75; font-size:.95rem; margin:0;">Participants registered for this event</p>
+            </div>
+            <a href="/Organizer/Dashboard" class="btn-back">
+                <i class="bi bi-arrow-left"></i>Back to Dashboard
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- BODY -->
+<div class="reg-body">
+    <div class="container">
+        <div class="reg-card">
+            <div class="reg-card-header">
+                <h5><i class="bi bi-list-check me-2" style="color:#4A7FA7;"></i>Registered Participants</h5>
+                <span class="reg-count">@Model.Count registration(s)</span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Participant</th>
+                            <th>Email</th>
+                            <th>Registered On</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="4">
+                                    <div class="empty-state">
+                                        <i class="bi bi-people"></i>
+                                        <p class="mt-2">No registrations yet for this event.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                        @foreach (var reg in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="user-avatar">
+                                            @reg.UserName.Substring(0, 1).ToUpper()
+                                        </div>
+                                        <span class="user-name">@reg.UserName</span>
+                                    </div>
+                                </td>
+                                <td style="color:#6b7280;">@reg.UserEmail</td>
+                                <td style="color:#6b7280; white-space:nowrap;">
+                                    <i class="bi bi-calendar3 me-1" style="color:#4A7FA7;"></i>
+                                    @reg.RegisteredAt.ToString("dd MMM yyyy")
+                                </td>
+                                <td>
+                                    @if (reg.Status == "Confirmed")
+                                    {
+                                        <span class="status-confirmed">
+                                            <i class="bi bi-check-circle me-1"></i>@reg.Status
+                                        </span>
+                                    }
+                                    else if (reg.Status == "WaitingList")
+                                    {
+                                        <span class="status-waitinglist">
+                                            <i class="bi bi-clock me-1"></i>Waiting List
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-cancelled">
+                                            <i class="bi bi-x-circle me-1"></i>@reg.Status
+                                        </span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

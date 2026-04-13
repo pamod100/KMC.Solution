@@ -1,0 +1,472 @@
+﻿@model List<KMC.Web.Models.EventViewModel>
+@{
+    ViewData["Title"] = "Welcome to KMC Events";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@section Styles {
+    <style>
+        /* ── HERO ── */
+        .hero {
+            background: url('/images/kandy-hero.jpg') center center / cover no-repeat;
+            color: #fff;
+            padding: 7rem 0 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .hero::after {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(135deg, rgba(10,25,49,0.88) 0%, rgba(26,61,99,0.80) 60%, rgba(10,25,49,0.75) 100%);
+                z-index: 0;
+            }
+
+            .hero .container {
+                position: relative;
+                z-index: 1;
+            }
+
+            .hero h1 {
+                font-size: 3.2rem;
+                font-weight: 700;
+                line-height: 1.15;
+            }
+
+            .hero .highlight {
+                color: #B3CFE5;
+            }
+
+        /* ── SEARCH BOX ── */
+        .search-box {
+            background: rgba(255,255,255,0.10);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.18);
+        }
+
+        /* ── STATS ── */
+        .stat-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(10,25,49,0.08);
+            border-top: 4px solid #1A3D63;
+            transition: transform .2s;
+        }
+
+            .stat-card:hover {
+                transform: translateY(-4px);
+            }
+
+            .stat-card .number {
+                font-family: 'Playfair Display', serif;
+                font-size: 2.5rem;
+                font-weight: 700;
+                color: #1A3D63;
+                display: block;
+            }
+
+            .stat-card small {
+                color: #6b7280;
+                font-size: .9rem;
+            }
+
+        /* ── SECTION TITLE ── */
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #0A1931;
+            margin-bottom: .5rem;
+        }
+
+        .section-subtitle {
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+
+        /* ── EVENT CARDS ── */
+        .event-card {
+            background: #fff;
+            border: none;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(10,25,49,0.08);
+            transition: transform .25s, box-shadow .25s;
+            height: 100%;
+        }
+
+            .event-card:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 12px 40px rgba(10,25,49,0.16);
+            }
+
+        .event-card-header {
+            background: linear-gradient(135deg, #0A1931, #1A3D63);
+            color: #fff;
+            padding: 1.4rem 1.6rem;
+        }
+
+            .event-card-header .category-badge {
+                background: rgba(179,207,229,0.25);
+                color: #B3CFE5;
+                font-size: .75rem;
+                padding: .3em .8em;
+                border-radius: 20px;
+                border: 1px solid rgba(179,207,229,0.4);
+                display: inline-block;
+                margin-bottom: .6rem;
+            }
+
+            .event-card-header h5 {
+                font-size: 1rem;
+                font-weight: 700;
+                margin-bottom: .3rem;
+            }
+
+            .event-card-header .date {
+                font-size: .82rem;
+                opacity: .8;
+            }
+
+        .event-card-body {
+            padding: 1.4rem 1.6rem;
+        }
+
+            .event-card-body .location {
+                color: #4A7FA7;
+                font-size: .85rem;
+                margin-bottom: .6rem;
+            }
+
+            .event-card-body .description {
+                color: #6b7280;
+                font-size: .88rem;
+                line-height: 1.6;
+                margin-bottom: 1rem;
+            }
+
+        .progress-bar-custom {
+            background: #e5eef5;
+            border-radius: 10px;
+            height: 6px;
+            overflow: hidden;
+            margin-bottom: .4rem;
+        }
+
+            .progress-bar-custom .fill {
+                background: linear-gradient(90deg, #1A3D63, #4A7FA7);
+                height: 100%;
+                border-radius: 10px;
+            }
+
+        .spots-text {
+            font-size: .8rem;
+            color: #6b7280;
+        }
+
+        .btn-view {
+            background: #1A3D63;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: .45rem 1.2rem;
+            font-size: .85rem;
+            font-weight: 600;
+            transition: background .2s;
+        }
+
+            .btn-view:hover {
+                background: #0A1931;
+                color: #fff;
+            }
+
+        /* ── ABOUT SECTION ── */
+        .about-section {
+            background: linear-gradient(135deg, #F6FAFD 0%, #e8f2fb 100%);
+            padding: 5rem 0;
+        }
+
+        .about-feature {
+            background: #fff;
+            border-radius: 14px;
+            padding: 1.3rem;
+            box-shadow: 0 2px 12px rgba(10,25,49,0.07);
+            border-left: 4px solid #1A3D63;
+        }
+
+            .about-feature i {
+                font-size: 1.6rem;
+                color: #1A3D63;
+            }
+    </style>
+}
+
+<!-- HERO -->
+<div class="hero" id="home">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <p style="color:#B3CFE5;font-weight:600;letter-spacing:1px;text-transform:uppercase;font-size:.85rem">
+                    <i class="bi bi-geo-alt-fill me-1"></i>Kandy, Sri Lanka
+                </p>
+                <h1>Discover <span class="highlight">City Events</span> in Kandy</h1>
+                <p class="lead mt-3" style="opacity:.85; font-size:1.05rem;">
+                    Your central hub for cultural festivals, sports, music and community events in the Hill Capital of Sri Lanka.
+                </p>
+                <div class="mt-4 d-flex gap-3 flex-wrap">
+                    <a href="/Events" class="btn btn-lg px-4 py-2 fw-bold" style="background:#4A7FA7;color:#fff;border-radius:10px;">
+                        <i class="bi bi-search me-2"></i>Browse Events
+                    </a>
+                    <a href="/Account/Register" class="btn btn-outline-light btn-lg px-4 py-2" style="border-radius:10px;">
+                        <i class="bi bi-calendar-plus me-2"></i>Organize an Event
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5 offset-lg-1">
+                <div class="search-box">
+                    <p class="text-white fw-bold mb-3"><i class="bi bi-funnel me-2" style="color:#B3CFE5"></i>Quick Search</p>
+                    <form action="/Events" method="get">
+                        <input name="keyword" type="text" class="form-control mb-2" placeholder="Search events..." style="border-radius:8px;">
+                        <select name="category" class="form-select mb-3" style="border-radius:8px;">
+                            <option value="">All Categories</option>
+                            <option value="1">Community</option>
+                            <option value="2">Music</option>
+                            <option value="3">Sports</option>
+                            <option value="4">Education</option>
+                            <option value="5">Culture</option>
+                            <option value="6">Food</option>
+                            <option value="7">Business</option>
+                            <option value="8">Other</option>
+                        </select>
+                        <button type="submit" class="btn w-100 py-2 fw-bold" style="background:#1A3D63;color:#fff;border-radius:8px;">
+                            <i class="bi bi-search me-2"></i>Search Events
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- STATS -->
+<div style="background:#F6FAFD; padding: 3rem 0;">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <span class="number">50+</span>
+                    <small>Events Monthly</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <span class="number">8</span>
+                    <small>Event Categories</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <span class="number">10K+</span>
+                    <small>Participants</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <span class="number">Free</span>
+                    <small>Registration</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- UPCOMING EVENTS -->
+<div style="background:#fff; padding: 4rem 0;">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-2">
+            <div>
+                <h2 class="section-title mb-1"><i class="bi bi-calendar-event me-2"></i>Upcoming Events</h2>
+                <p class="section-subtitle mb-0">Discover what's happening in Kandy</p>
+            </div>
+            <a href="/Events" class="btn px-4 py-2 fw-bold" style="background:#F6FAFD;color:#1A3D63;border:2px solid #1A3D63;border-radius:10px;">
+                View All <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var evt in Model)
+            {
+                var percent = evt.MaxParticipants > 0 ? (evt.CurrentRegistrations * 100 / evt.MaxParticipants) : 0;
+                <div class="col-md-6 col-lg-4">
+                    <div class="event-card">
+                        <div class="event-card-header">
+                            <span class="category-badge">@evt.CategoryName</span>
+                            <h5>@evt.Title</h5>
+                            <p class="date mb-0"><i class="bi bi-calendar3 me-1"></i>@evt.EventDate.ToString("dd MMM yyyy")</p>
+                        </div>
+                        <div class="event-card-body">
+                            <p class="location"><i class="bi bi-geo-alt me-1"></i>@evt.Location</p>
+                            <p class="description">@(evt.Description.Length > 90 ? evt.Description[..90] + "..." : evt.Description)</p>
+                            <div class="progress-bar-custom">
+                                <div class="fill" style="width:@percent%"></div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="spots-text"><i class="bi bi-people me-1"></i>@evt.CurrentRegistrations/@evt.MaxParticipants spots</span>
+                                <a href="/Events/Details/@evt.Id" class="btn-view">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- ABOUT SECTION -->
+<div class="about-section" id="about">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <img src="/images/about.jpg" alt="Kandy City"
+                     style="width:100%; border-radius:20px; box-shadow: 0 12px 50px rgba(10,25,49,0.18);">
+            </div>
+            <div class="col-lg-6">
+                <p style="color:#4A7FA7;font-weight:600;letter-spacing:1px;text-transform:uppercase;font-size:.85rem">
+                    <i class="bi bi-info-circle me-2"></i>About KMC Events
+                </p>
+                <h2 style="font-family:'Playfair Display',serif; font-size:2.2rem; color:#0A1931; font-weight:700;">
+                    Connecting Kandy Through Events
+                </h2>
+                <p class="mt-3" style="color:#6b7280; line-height:1.8;">
+                    The Kandy Municipal Council Events Platform is the official digital hub for all city events.
+                    We bring together event organizers, local businesses and the community to celebrate
+                    the rich cultural heritage of Kandy — the Hill Capital of Sri Lanka.
+                </p>
+                <p style="color:#6b7280; line-height:1.8;">
+                    Whether you are looking for cultural festivals, sports competitions, music concerts
+                    or community gatherings, our platform makes it easy to discover, register and
+                    participate in events across the city.
+                </p>
+                <div class="row g-3 mt-2">
+                    <div class="col-6">
+                        <div class="about-feature">
+                            <i class="bi bi-calendar-check"></i>
+                            <p class="fw-bold mb-0 mt-2" style="color:#0A1931;">Easy Registration</p>
+                            <small class="text-muted">Register for events in one click</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="about-feature">
+                            <i class="bi bi-people"></i>
+                            <p class="fw-bold mb-0 mt-2" style="color:#0A1931;">Community Driven</p>
+                            <small class="text-muted">Events for every citizen</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="about-feature">
+                            <i class="bi bi-shield-check"></i>
+                            <p class="fw-bold mb-0 mt-2" style="color:#0A1931;">Free to Use</p>
+                            <small class="text-muted">No payment required</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="about-feature">
+                            <i class="bi bi-geo-alt"></i>
+                            <p class="fw-bold mb-0 mt-2" style="color:#0A1931;">Local Events</p>
+                            <small class="text-muted">All events across Kandy</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- LOCATION SECTION -->
+<div id="location" style="background:#fff; padding:5rem 0;">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-5">
+                <p style="color:#4A7FA7;font-weight:600;letter-spacing:1px;text-transform:uppercase;font-size:.85rem;">
+                    <i class="bi bi-geo-alt-fill me-2"></i>Find Us
+                </p>
+                <h2 style="font-family:'Playfair Display',serif; font-size:2.2rem; color:#0A1931; font-weight:700;">
+                    Located in the Heart of Sri Lanka
+                </h2>
+                <p style="color:#6b7280; line-height:1.8; margin-top:1rem;">
+                    Kandy is the cultural capital of Sri Lanka, nestled among misty mountains in the central highlands. Home to the sacred Temple of the Tooth Relic, Kandy Lake and vibrant festivals year-round.
+                </p>
+
+                <div style="margin-top:1.5rem; display:flex; flex-direction:column; gap:.9rem;">
+                    <div style="display:flex; align-items:flex-start; gap:.8rem; padding:1rem; background:#F6FAFD; border-radius:12px; border-left:4px solid #1A3D63;">
+                        <i class="bi bi-building" style="color:#4A7FA7; font-size:1.1rem; margin-top:2px;"></i>
+                        <div>
+                            <p style="font-weight:700; color:#0A1931; margin:0; font-size:.9rem;">Kandy Municipal Council</p>
+                            <p style="color:#6b7280; margin:0; font-size:.83rem;">Kandy 20000, Central Province, Sri Lanka</p>
+                        </div>
+                    </div>
+                    <div style="display:flex; align-items:flex-start; gap:.8rem; padding:1rem; background:#F6FAFD; border-radius:12px; border-left:4px solid #1A3D63;">
+                        <i class="bi bi-telephone" style="color:#4A7FA7; font-size:1.1rem; margin-top:2px;"></i>
+                        <div>
+                            <p style="font-weight:700; color:#0A1931; margin:0; font-size:.9rem;">Phone</p>
+                            <p style="color:#6b7280; margin:0; font-size:.83rem;">+94 81 222 2222</p>
+                        </div>
+                    </div>
+                    <div style="display:flex; align-items:flex-start; gap:.8rem; padding:1rem; background:#F6FAFD; border-radius:12px; border-left:4px solid #1A3D63;">
+                        <i class="bi bi-envelope" style="color:#4A7FA7; font-size:1.1rem; margin-top:2px;"></i>
+                        <div>
+                            <p style="font-weight:700; color:#0A1931; margin:0; font-size:.9rem;">Email</p>
+                            <p style="color:#6b7280; margin:0; font-size:.83rem;">events@kandy.mc.gov.lk</p>
+                        </div>
+                    </div>
+                    <div style="display:flex; align-items:flex-start; gap:.8rem; padding:1rem; background:#F6FAFD; border-radius:12px; border-left:4px solid #1A3D63;">
+                        <i class="bi bi-clock" style="color:#4A7FA7; font-size:1.1rem; margin-top:2px;"></i>
+                        <div>
+                            <p style="font-weight:700; color:#0A1931; margin:0; font-size:.9rem;">Office Hours</p>
+                            <p style="color:#6b7280; margin:0; font-size:.83rem;">Monday – Friday: 8:30 AM – 4:30 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div style="border-radius:20px; overflow:hidden; box-shadow:0 12px 50px rgba(10,25,49,0.15); border:3px solid #e5eef5;">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3956.8774183102!2d80.63514!3d7.29071!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae368f2d6fc6087%3A0x98c8b2f36c62a5c4!2sKandy%20Municipal%20Council!5e0!3m2!1sen!2slk!4v1234567890"
+                            width="100%"
+                            height="420"
+                            style="border:0; display:block;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+                <div style="display:flex; gap:1rem; margin-top:1rem; flex-wrap:wrap;">
+                    <div style="flex:1; background:#F6FAFD; border-radius:12px; padding:1rem; text-align:center; min-width:120px;">
+                        <i class="bi bi-geo-alt-fill" style="font-size:1.5rem; color:#1A3D63;"></i>
+                        <p style="font-weight:700; color:#0A1931; margin:.4rem 0 .1rem; font-size:.9rem;">Kandy Lake</p>
+                        <p style="color:#9ca3af; font-size:.75rem; margin:0;">500m away</p>
+                    </div>
+                    <div style="flex:1; background:#F6FAFD; border-radius:12px; padding:1rem; text-align:center; min-width:120px;">
+                        <i class="bi bi-building" style="font-size:1.5rem; color:#1A3D63;"></i>
+                        <p style="font-weight:700; color:#0A1931; margin:.4rem 0 .1rem; font-size:.9rem;">Temple of Tooth</p>
+                        <p style="color:#9ca3af; font-size:.75rem; margin:0;">600m away</p>
+                    </div>
+                    <div style="flex:1; background:#F6FAFD; border-radius:12px; padding:1rem; text-align:center; min-width:120px;">
+                        <i class="bi bi-train-front" style="font-size:1.5rem; color:#1A3D63;"></i>
+                        <p style="font-weight:700; color:#0A1931; margin:.4rem 0 .1rem; font-size:.9rem;">Kandy Station</p>
+                        <p style="color:#9ca3af; font-size:.75rem; margin:0;">1.2km away</p>
+                    </div>
+                    <div style="flex:1; background:#F6FAFD; border-radius:12px; padding:1rem; text-align:center; min-width:120px;">
+                        <i class="bi bi-bus-front" style="font-size:1.5rem; color:#1A3D63;"></i>
+                        <p style="font-weight:700; color:#0A1931; margin:.4rem 0 .1rem; font-size:.9rem;">Bus Terminal</p>
+                        <p style="color:#9ca3af; font-size:.75rem; margin:0;">800m away</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

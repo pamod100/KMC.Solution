@@ -1,0 +1,306 @@
+﻿@model KMC.Web.Models.CreateEventViewModel
+@{
+    ViewData["Title"] = "Edit Event";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .edit-header {
+        background: linear-gradient(135deg, #0A1931, #1A3D63);
+        color: #fff;
+        padding: 3rem 0 2rem;
+    }
+
+        .edit-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: .3rem;
+        }
+
+    .form-card {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(10,25,49,0.07);
+        padding: 2.5rem;
+        margin-bottom: 2rem;
+    }
+
+        .form-card h5 {
+            color: #0A1931;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
+            padding-bottom: .7rem;
+            border-bottom: 2px solid #e5eef5;
+        }
+
+    .field-group {
+        margin-bottom: 1.2rem;
+    }
+
+        .field-group label {
+            font-size: .82rem;
+            font-weight: 600;
+            color: #1A3D63;
+            margin-bottom: .4rem;
+            display: block;
+        }
+
+        .field-group input,
+        .field-group textarea,
+        .field-group select {
+            width: 100%;
+            padding: .75rem 1rem;
+            border: 1.5px solid #e5eef5;
+            border-radius: 10px;
+            font-size: .95rem;
+            background: #F6FAFD;
+            color: #0A1931;
+            transition: border-color .2s, box-shadow .2s;
+            outline: none;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+            .field-group input:focus,
+            .field-group textarea:focus,
+            .field-group select:focus {
+                border-color: #1A3D63;
+                box-shadow: 0 0 0 3px rgba(26,61,99,0.1);
+                background: #fff;
+            }
+
+        .field-group textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+    .btn-update {
+        background: linear-gradient(135deg, #0A1931, #1A3D63);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: .85rem 2.5rem;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: opacity .2s, transform .2s;
+    }
+
+        .btn-update:hover {
+            opacity: .92;
+            transform: translateY(-1px);
+            color: #fff;
+        }
+
+    .btn-cancel {
+        background: #F6FAFD;
+        color: #1A3D63;
+        border: 1.5px solid #e5eef5;
+        border-radius: 10px;
+        padding: .85rem 2rem;
+        font-size: 1rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all .2s;
+        display: inline-block;
+    }
+
+        .btn-cancel:hover {
+            background: #e5eef5;
+            color: #0A1931;
+        }
+
+    .breadcrumb-item a {
+        color: #B3CFE5;
+        text-decoration: none;
+    }
+
+    .breadcrumb-item.active {
+        color: rgba(255,255,255,0.6);
+    }
+
+    .breadcrumb-item + .breadcrumb-item::before {
+        color: rgba(255,255,255,0.4);
+    }
+
+    .alert-custom-danger {
+        background: #fee2e2;
+        border: 1px solid #fca5a5;
+        color: #991b1b;
+        border-radius: 10px;
+        padding: .8rem 1rem;
+        font-size: .9rem;
+        margin-bottom: 1.2rem;
+        display: none;
+    }
+
+    .alert-custom-success {
+        background: #dbeafe;
+        border: 1px solid #93c5fd;
+        color: #1e3a5f;
+        border-radius: 10px;
+        padding: .8rem 1rem;
+        font-size: .9rem;
+        margin-bottom: 1.2rem;
+        display: none;
+    }
+</style>
+
+<!-- HEADER -->
+<div class="edit-header">
+    <div class="container">
+        <nav aria-label="breadcrumb" class="mb-2">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="/Organizer/Dashboard">Dashboard</a></li>
+                <li class="breadcrumb-item active">Edit Event</li>
+            </ol>
+        </nav>
+        <h2><i class="bi bi-pencil-square me-2"></i>Edit Event</h2>
+        <p style="opacity:.75; font-size:.95rem; margin:0;">Update your event details below</p>
+    </div>
+</div>
+
+<!-- FORM -->
+<div style="background:#F6FAFD; padding:2.5rem 0; min-height:60vh;">
+    <div class="container">
+        <div style="max-width:750px; margin:0 auto;">
+
+            <!-- Hidden event ID -->
+            <input type="hidden" id="eventId" value="@ViewBag.EventId" />
+
+
+            <div id="errorMsg" class="alert-custom-danger"></div>
+            <div id="successMsg" class="alert-custom-success"></div>
+
+            <!-- EVENT INFO -->
+            <div class="form-card">
+                <h5><i class="bi bi-info-circle me-2" style="color:#4A7FA7;"></i>Event Information</h5>
+
+                <div class="field-group">
+                    <label>Event Title *</label>
+                    <input type="text" id="title" value="@Model.Title" placeholder="e.g. Kandy Cultural Festival 2025" />
+                </div>
+
+                <div class="field-group">
+                    <label>Description</label>
+                    <textarea id="description" placeholder="Describe your event in detail...">@Model.Description</textarea>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="field-group">
+                            <label>Event Date & Time *</label>
+                            <input type="datetime-local" id="eventDate" value="@Model.EventDate.ToString("yyyy-MM-ddTHH:mm")" />
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="field-group">
+                            <label>Category *</label>
+                            <select id="category">
+                                <option value="">-- Select Category --</option>
+                                <option value="1" @(Model.CategoryId == 1 ? "selected" : "")>Community</option>
+                                <option value="2" @(Model.CategoryId == 2 ? "selected" : "")>Music</option>
+                                <option value="3" @(Model.CategoryId == 3 ? "selected" : "")>Sports</option>
+                                <option value="4" @(Model.CategoryId == 4 ? "selected" : "")>Education</option>
+                                <option value="5" @(Model.CategoryId == 5 ? "selected" : "")>Culture</option>
+                                <option value="6" @(Model.CategoryId == 6 ? "selected" : "")>Food</option>
+                                <option value="7" @(Model.CategoryId == 7 ? "selected" : "")>Business</option>
+                                <option value="8" @(Model.CategoryId == 8 ? "selected" : "")>Other</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LOCATION & CAPACITY -->
+            <div class="form-card">
+                <h5><i class="bi bi-geo-alt me-2" style="color:#4A7FA7;"></i>Location & Capacity</h5>
+
+                <div class="field-group">
+                    <label>Location *</label>
+                    <input type="text" id="location" value="@Model.Location" placeholder="e.g. Kandy Lake Park, Kandy" />
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="field-group">
+                            <label>Maximum Participants</label>
+                            <input type="number" id="maxParticipants" value="@Model.MaxParticipants" min="1" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="d-flex gap-3 align-items-center">
+                <button type="button" id="updateBtn" class="btn-update" onclick="submitEdit()">
+                    <i class="bi bi-check-circle me-2"></i>Update Event
+                </button>
+                <a href="/Organizer/Dashboard" class="btn-cancel">
+                    <i class="bi bi-x-circle me-2"></i>Cancel
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    async function submitEdit() {
+        const eventId = document.getElementById('eventId').value;
+        const title = document.getElementById('title').value.trim();
+        const description = document.getElementById('description').value.trim();
+        const eventDate = document.getElementById('eventDate').value;
+        const category = document.getElementById('category').value;
+        const location = document.getElementById('location').value.trim();
+        const maxParticipants = document.getElementById('maxParticipants').value;
+
+        const errorMsg = document.getElementById('errorMsg');
+        const successMsg = document.getElementById('successMsg');
+        errorMsg.style.display = 'none';
+        successMsg.style.display = 'none';
+
+        if (!title || !eventDate || !category || !location) {
+            errorMsg.textContent = 'Please fill in all required fields.';
+            errorMsg.style.display = 'block';
+            return;
+        }
+
+        const btn = document.getElementById('updateBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Updating...';
+
+        try {
+            const response = await fetch('/Organizer/EditEventAjax', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    id: parseInt(eventId),
+                    title: title,
+                    description: description,
+                    eventDate: new Date(eventDate).toISOString(),
+                    categoryId: parseInt(category),
+                    location: location,
+                    maxParticipants: parseInt(maxParticipants) || 100
+                })
+            });
+
+            const result = await response.json();
+            if (result.success) {
+                successMsg.textContent = 'Event updated successfully! Redirecting...';
+                successMsg.style.display = 'block';
+                setTimeout(() => window.location.href = '/Organizer/Dashboard', 1500);
+            } else {
+                errorMsg.textContent = result.message || 'Failed to update event.';
+                errorMsg.style.display = 'block';
+                btn.disabled = false;
+                btn.innerHTML = '<i class="bi bi-check-circle me-2"></i>Update Event';
+            }
+        } catch (err) {
+            errorMsg.textContent = 'Connection error: ' + err.message;
+            errorMsg.style.display = 'block';
+            btn.disabled = false;
+            btn.innerHTML = '<i class="bi bi-check-circle me-2"></i>Update Event';
+        }
+    }
+</script>
